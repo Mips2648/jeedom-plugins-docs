@@ -1987,6 +1987,7 @@
     "Optimisation de la taille des backups": "Optimizing backup size",
     "Optimisation de la taille des sauvegardes": "Optimizing backup size",
     "Optimisation des configs": "Optimizing configurations",
+    "Optimisation du processus de découverte afin de réduire le temps nécessaire au démarrage du démon": "Optimizing the discovery process to reduce the time required to start the daemon",
     "Optimisation interne": "Internal optimization",
     "Optimisation interne du plugin pour préparer l'intégration de nouveaux équipements Arlo": "Internal optimization of the plugin to prepare for the integration of new Arlo devices",
     "Optimisation interne sur les processus d'heartbeat et de reconnexion": "Internal optimization of heartbeat and reconnection processes",

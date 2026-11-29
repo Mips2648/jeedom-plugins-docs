@@ -7,7 +7,7 @@ pluginId: MQTTDiscovery
 
 # Change log
 
-## 2026-11-16
+## 2026-11-30
 
 - Improving code consistency and security for PHP 8
 - Fixes for `climate`-type components
@@ -15,6 +15,7 @@ pluginId: MQTTDiscovery
 - Add a message to the message center when a new topic (new device category) that is not subscribed to is discovered
 - Fixed discovery for payloads containing a Boolean
 - The daemon now regulates the batch sending of events to Jeedom to maintain stable performance, even during peaks in activity.
+- Optimizing the discovery process to reduce the time required to start the daemon
 - Added a button to completely reset dependencies as a last resort when installation fails. Warning: This action is irreversible, even if you restore a backup.
 - Dependency update
 - Debian 12 and PHP 8.2 required

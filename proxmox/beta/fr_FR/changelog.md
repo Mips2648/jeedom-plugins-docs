@@ -11,6 +11,8 @@ pluginId: proxmox
 
 - Possibilité de configurer des tags de ressources proxmox à inclure; si configuré, uniquement les équipements correspondant seront créés dans Jeedom
 - Ajout de l'authentification par token API; [Voir documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}})
+- Ajout du hostname et du type d'OS sur la page de config d'une VM
+- Diverses optimisations
 - Proxmox v9 requis
 - Ajout compatibilité Debian 13 (Trixie)
 - Debian 12 & PHP 8.2+ requis

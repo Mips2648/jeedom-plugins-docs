@@ -7,10 +7,12 @@ pluginId: proxmox
 
 # Registro de cambios
 
-## 2026-11-16
+## 2026-12-01
 
 - Posibilidad de configurar las etiquetas de recursos de Proxmox que se van a incluir; si se configura, solo se crearán en Jeedom los dispositivos correspondientes
 - Se ha añadido la autenticación mediante token de API; [Ver documentación]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}})
+- Incorporación del nombre de host y del tipo de sistema operativo en la página de configuración de una máquina virtual
+- Diversas optimizaciones
 - Se requiere Proxmox v9
 - Se ha añadido compatibilidad con Debian 13 (Trixie)
 - Se requiere Debian 12 y PHP 8.2 o superior

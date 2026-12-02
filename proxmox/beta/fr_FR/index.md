@@ -160,6 +160,14 @@ Les commandes actions suivantes sont également disponibles:
 
 Plusieurs commandes info existent donnant entre autre le statut, le nombre de CPU et leur utilisation, la mémoire totale et l'utilisation, le temps d'activité, les adresses IPv4 et IPv6.
 
+La commande **Liste des snapshots** contient leurs noms séparés par des virgules, du plus ancien au plus récent. La commande **Nombre de snapshots** indique leur nombre. L'entrée `current` de Proxmox est exclue des deux commandes. Les snapshots sans date sont placés en fin de liste.
+
+Dans la configuration de chaque VM ou conteneur, la rétention permet de définir un âge maximal en jours et un nombre maximal de snapshots. Une valeur de `0` désactive la règle correspondante ; par défaut les deux règles sont désactivées. Lorsque les deux sont actives, les snapshots dépassant l'âge sont supprimés, puis les plus anciens si nécessaire pour respecter le nombre maximal.
+
+La rétention peut être lancée après la création d'un snapshot par le plugin, une fois la tâche Proxmox terminée avec succès, et/ou chaque jour lors du cron quotidien du plugin pour prendre en compte les snapshots créés hors de Jeedom. Les équipements désactivés et les templates ne sont pas traités.
+
+Les suppressions sont irréversibles. Elles sont consignées dans le log et effectuées une par une après confirmation de la tâche précédente. Si une date manque, si la liste est indisponible ou si une tâche échoue ou expire, le traitement s'arrête. Les limites s'appliquent à tous les snapshots de l'équipement, y compris ceux créés hors du plugin.
+
 > **Tip**
 >
 > Pour remonter les adresses IP, il est nécessaire d'installer l'agent Proxmox sur les VMs et de l'activer (voir documentation Proxmox). Cet agent assurera aussi un état stable de votre VM lors des sauvegardes et snapshots.
@@ -172,6 +180,8 @@ Les commandes actions suivantes sont également disponibles:
 - **Pause**: Suspend la machine virtuelle ou le container
 - **Reprendre**: Relance la machine virtuelle ou le container après avoir été suspendu
 - **Snapshot**: permet de prendre un snapshot, il est possible de donner le nom du snapshot (optionnel) et une desription (optionelle également). Le nom doit être composé exclusivement de lettre et de chiffre ainsi que du caractère tiret bas (_) et doit commencer par une lettre. Si aucun nom n'est fourni ou si le nom n'est pas valide, un nom aléatoire sera généré par le plugin. Pour les VM, il est également possible de choisir d'inclure ou pas la RAM lors de l'utilisation de la commande dans un scénario.
+- **Supprimer le plus ancien snapshot** : récupère la liste actuelle auprès de Proxmox et supprime le snapshot le plus ancien. Si aucun snapshot n'existe ou si une date manque, aucune suppression n'est effectuée.
+- **Appliquer la rétention des snapshots** : applique immédiatement les règles de rétention configurées pour l'équipement, en arrière-plan. La commande de suppression du plus ancien reste indépendante de ces règles.
 - **Backup**: permet de prendre une sauvegarde. Cette commande (de type message) a un champ 'email' qui peut contenir une adresse email à laquelle sera envoyé une notification une fois la sauvegarde terminée (email envoyé par votre serveur Proxmox) et un champ 'Options' dans lequel il faut indiquer chaque option voulue sous la forme *option=valeur* (utiliser un espace pour séparer plusieurs options; voir le tableau ci-dessous pour la liste des options disponibles); exemple: `mode=snapshot compress=zstd mailnotification=failure`
 
 | Nom              | Description                                                                                                                        | Format                                                                                                                                                          | Valeur par défaut                                                    |

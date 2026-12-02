@@ -7,6 +7,12 @@ pluginId: proxmox
 
 # Changelog
 
+## 2026-12-03
+
+- Ajout de règles de rétention des snapshots par âge et nombre, applicables manuellement, après création ou chaque jour
+- Tri chronologique de la liste des snapshots et exclusion de l'entrée `current`
+- Ajout du nombre de snapshots et d'une commande pour supprimer le plus ancien snapshot sur les VM et les conteneurs
+
 ## 2026-12-01
 
 - Possibilité de configurer des tags de ressources proxmox à inclure; si configuré, uniquement les équipements correspondant seront créés dans Jeedom

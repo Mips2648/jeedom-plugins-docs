@@ -160,6 +160,14 @@ The following action commands are also available:
 
 There are several info commands that provide, among other things, the system status, the number of CPUs and their usage, total memory and memory usage, uptime, and IPv4 and IPv6 addresses.
 
+The **List of Snapshots** command returns their names separated by commas, from oldest to newest. The **Number of Snapshots** command returns their count. The Proxmox `current` entry is excluded from both commands. Snapshots without a date are placed at the end of the list.
+
+In the configuration of each VM or container, retention allows you to set a maximum age in days and a maximum number of snapshots. A value of `0` disables the corresponding rule; by default, both rules are disabled. When both are active, snapshots that exceed the age limit are deleted, followed by the oldest ones if necessary to comply with the maximum number.
+
+Retention can be triggered after the plugin creates a snapshot, once the Proxmox task has completed successfully, and/or every day during the plugin’s daily cron job to account for snapshots created outside of Jeedom. Disabled devices and templates are not processed.
+
+Deletions are irreversible. They are logged and performed one by one after the previous task is confirmed. If a date is missing, if the list is unavailable, or if a task fails or expires, the process stops. The limits apply to all device snapshots, including those created outside the plugin.
+
 > **Tip**
 >
 > To track IP addresses, you need to install the Proxmox agent on the VMs and enable it (see the Proxmox documentation). This agent will also ensure that your VM remains stable during backups and snapshots.
@@ -172,6 +180,8 @@ The following action commands are also available:
 - **Pause**: Pauses the virtual machine or container
 - **Resume**: Restarts the virtual machine or container after it has been suspended
 - **Snapshot**: Allows you to take a snapshot; you can provide a name for the snapshot (optional) and a description (also optional). The name must consist solely of letters, numbers, and the underscore (_) character, and must begin with a letter. If no name is provided or if the name is invalid, the plugin will generate a random name. For VMs, you can also choose whether or not to include RAM when using this command in a scenario.
+- **Delete the oldest snapshot**: Retrieves the current list from Proxmox and deletes the oldest snapshot. If no snapshots exist or if a date is missing, no deletion is performed.
+- **Apply snapshot retention**: Immediately applies the retention rules configured for the device in the background. The command to delete the oldest snapshot remains independent of these rules.
 - **Backup**: allows you to create a backup. This command (of the "message" type) has an 'email' field that can contain an email address to which a notification will be sent once the backup is complete (email sent by your Proxmox server) and an 'Options' field in which you must specify each desired option in the format *option=value* (use a space to separate multiple options; see the table below for a list of available options); example: `mode=snapshot compress=zstd mailnotification=failure`
 
 | Name | Description | Format | Default value |

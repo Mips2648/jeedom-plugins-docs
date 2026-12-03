@@ -7,8 +7,9 @@ pluginId: notificationqueue
 
 # Registro de cambios
 
-## 2026-08-03
+## 2026-12-04
 
+- Actualización de las páginas de configuración
 - Actualización de dependencias
 
 ## 2026-06-12

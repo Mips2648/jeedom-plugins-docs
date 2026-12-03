@@ -10,6 +10,7 @@ pluginId: proxmox
 ## 2026-12-03
 
 - Add rules for retaining snapshots based on age and number, which can be applied manually, after creation, or daily
+- Configuration of snapshot retention at the plugin level, with the option to override it on a per-device basis
 - Sort the list of snapshots chronologically and exclude the `current` entry
 - Added the number of snapshots and a command to delete the oldest snapshot on VMs and containers
 

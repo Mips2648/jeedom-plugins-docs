@@ -10,6 +10,7 @@ pluginId: proxmox
 ## 2026-12-03
 
 - Incorporación de reglas de retención de instantáneas por antigüedad y número, aplicables manualmente, tras su creación o cada día
+- Configuración de la retención de instantáneas a nivel del complemento, con la posibilidad de anularla por dispositivo
 - Ordenar cronológicamente la lista de instantáneas y excluir la entrada `current`
 - Se ha añadido el número de instantáneas y un comando para eliminar la instantánea más antigua en las máquinas virtuales y los contenedores
 

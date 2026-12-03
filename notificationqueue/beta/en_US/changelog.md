@@ -7,8 +7,9 @@ pluginId: notificationqueue
 
 # Change log
 
-## 2026-08-03
+## 2026-12-04
 
+- Updating the configuration pages
 - Dependency update
 
 ## 2026-06-12

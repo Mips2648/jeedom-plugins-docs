@@ -160,6 +160,14 @@ También están disponibles los siguientes comandos de acción:
 
 Existen varios comandos de información que muestran, entre otros datos, el estado, el número de CPU y su uso, la memoria total y su uso, el tiempo de actividad, y las direcciones IPv4 e IPv6.
 
+El comando **Lista de instantáneas** contiene sus nombres separados por comas, de la más antigua a la más reciente. El comando **Número de instantáneas** indica su número. La entrada `current` de Proxmox queda excluida de ambos comandos. Las instantáneas sin fecha se sitúan al final de la lista.
+
+En la configuración de cada máquina virtual o contenedor, la retención permite definir una antigüedad máxima en días y un número máximo de instantáneas. Un valor de `0` desactiva la regla correspondiente; por defecto, ambas reglas están desactivadas. Cuando ambas están activas, se eliminan las instantáneas que superan la antigüedad establecida y, a continuación, las más antiguas si es necesario para respetar el número máximo.
+
+La retención se puede iniciar tras la creación de una instantánea por parte del complemento, una vez que la tarea de Proxmox haya finalizado con éxito, y/o cada día durante la ejecución diaria de la tarea programada del complemento para tener en cuenta las instantáneas creadas fuera de Jeedom. Los dispositivos desactivados y las plantillas no se procesan.
+
+Las eliminaciones son irreversibles. Se registran en el registro y se llevan a cabo una por una tras la confirmación de la tarea anterior. Si falta una fecha, si la lista no está disponible o si una tarea falla o caduca, el proceso se detiene. Los límites se aplican a todas las instantáneas del equipo, incluidas las creadas fuera del complemento.
+
 > **Consejo**
 >
 > Para rastrear las direcciones IP, es necesario instalar el agente de Proxmox en las máquinas virtuales y activarlo (véase la documentación de Proxmox). Este agente también garantizará un estado estable de tu máquina virtual durante las copias de seguridad y las instantáneas.
@@ -172,6 +180,8 @@ También están disponibles los siguientes comandos de acción:
 - **Pausa**: Suspende la máquina virtual o el contenedor
 - **Reanudar**: Reinicia la máquina virtual o el contenedor tras haber estado en suspenso
 - **Instantánea**: permite realizar una instantánea; se puede asignar un nombre a la instantánea (opcional) y una descripción (también opcional). El nombre debe estar compuesto exclusivamente por letras y números, así como por el carácter de guión bajo (_), y debe comenzar por una letra. Si no se proporciona ningún nombre o si el nombre no es válido, el complemento generará un nombre aleatorio. En el caso de las máquinas virtuales, también es posible elegir si se incluye o no la RAM al utilizar el comando en un escenario.
+- **Eliminar la instantánea más antigua**: recupera la lista actual de Proxmox y elimina la instantánea más antigua. Si no hay ninguna instantánea o falta una fecha, no se realiza ninguna eliminación.
+- **Aplicar la retención de instantáneas**: aplica inmediatamente, en segundo plano, las reglas de retención configuradas para el equipo. El comando para eliminar la más antigua sigue siendo independiente de estas reglas.
 - **Copia de seguridad**: permite realizar una copia de seguridad. Este comando (de tipo «mensaje») tiene un campo «email» que puede contener una dirección de correo electrónico a la que se enviará una notificación una vez finalizada la copia de seguridad (el correo lo envía tu servidor Proxmox) y un campo «Options» en el que hay que indicar cada opción deseada en el formato *opción=valor* (utiliza un espacio para separar varias opciones; consulta la tabla siguiente para ver la lista de opciones disponibles); ejemplo: `mode=snapshot compress=zstd mailnotification=failure`
 
 | Nombre | Descripción | Formato | Valor por defecto |

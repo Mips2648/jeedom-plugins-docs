@@ -7,6 +7,12 @@ pluginId: proxmox
 
 # Registro de cambios
 
+## 2026-12-03
+
+- Incorporación de reglas de retención de instantáneas por antigüedad y número, aplicables manualmente, tras su creación o cada día
+- Ordenar cronológicamente la lista de instantáneas y excluir la entrada `current`
+- Se ha añadido el número de instantáneas y un comando para eliminar la instantánea más antigua en las máquinas virtuales y los contenedores
+
 ## 2026-12-01
 
 - Posibilidad de configurar las etiquetas de recursos de Proxmox que se van a incluir; si se configura, solo se crearán en Jeedom los dispositivos correspondientes

@@ -7,8 +7,9 @@ pluginId: onduleursolaredge
 
 # Registro de cambios
 
-## 2026-11-02
+## 2026-12-04
 
+- Mejora de los registros
 - Actualización de dependencias
 
 ## 2026-10-28

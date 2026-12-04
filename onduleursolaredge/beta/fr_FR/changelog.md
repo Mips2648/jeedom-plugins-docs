@@ -7,8 +7,9 @@ pluginId: onduleursolaredge
 
 # Changelog
 
-## 2026-11-02
+## 2026-12-04
 
+- Amélioration des logs
 - Mise à jour de dépendances
 
 ## 2026-10-28

@@ -66,6 +66,10 @@ Le plugin conserve les jetons d'accès et les renouvelle automatiquement. Si le 
 
 ## Création de l'équipement dans votre Jeedom
 
+Après une liaison réussie, si SolarEdge fournit un ID de site, le plugin crée automatiquement l'équipement correspondant s'il n'existe pas déjà. Vous pouvez ensuite le renommer et configurer son objet parent et sa visibilité.
+
+Si aucun ID de site n'est fourni, créez l'équipement manuellement :
+
 1. Ouvrez le menu **Plugins**, puis **Energie** et **Solaredge**.
 2. Cliquez sur **Ajouter** et donnez un nom à l'équipement.
 3. Renseignez l'**ID du site** SolarEdge auquel votre compte a accès.

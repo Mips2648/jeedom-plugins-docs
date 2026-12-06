@@ -66,6 +66,10 @@ El complemento guarda los tokens de acceso y los renueva automáticamente. Si el
 
 ## Creación del dispositivo en tu Jeedom
 
+Tras una conexión correcta, si SolarEdge proporciona un ID de instalación, el complemento crea automáticamente el equipo correspondiente si aún no existe. A continuación, puedes cambiarle el nombre y configurar su objeto principal y su visibilidad.
+
+Si no se proporciona ningún ID de sitio, crea el equipo manualmente:
+
 1. Abre el menú **Plugins**, luego **Energía** y **Solaredge**.
 2. Haz clic en **Añadir** y asigna un nombre al dispositivo.
 3. Introduce el **ID del sitio** de SolarEdge al que tiene acceso tu cuenta.

@@ -7,8 +7,13 @@ pluginId: onduleursolaredge
 
 # Changelog
 
-## 2026-12-04
+## 2026-12-06
 
+- Affichage et copie de l'URL de redirection OAuth dans la configuration, avec validation de l'accès externe HTTPS
+- Réorganisation de la configuration de l'application SolarEdge et vérification des informations avant la liaison ou l'actualisation du statut
+- Création automatique de l'équipement lorsque SolarEdge fournit un identifiant de site après avoir effectuer le lien, sans créer de doublon
+- Amélioration des messages de retour OAuth et redirection vers les équipements après une liaison réussie
+- Remplacement de jQuery et Bootbox dans la configuration par les utilitaires Jeedom et les API DOM natives
 - Amélioration des logs
 - Mise à jour de dépendances
 

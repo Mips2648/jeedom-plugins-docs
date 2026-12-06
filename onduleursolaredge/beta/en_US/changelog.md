@@ -7,8 +7,13 @@ pluginId: onduleursolaredge
 
 # Change log
 
-## 2026-12-04
+## 2026-12-06
 
+- Display and copy the OAuth redirect URL in the configuration, with HTTPS external access validation
+- Reorganize the SolarEdge app configuration and verify the information before linking or updating the status
+- Automatic creation of the device when SolarEdge provides a site ID after linking, without creating a duplicate
+- Improvements to OAuth response messages and redirection to devices after a successful pairing
+- Replacing jQuery and Bootbox in the configuration with Jeedom utilities and native DOM APIs
 - Improvements to logs
 - Dependency update
 

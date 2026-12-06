@@ -66,6 +66,10 @@ The plugin stores access tokens and renews them automatically. If the status ind
 
 ## Creating the device in your Jeedom
 
+After a successful connection, if SolarEdge provides a site ID, the plugin automatically creates the corresponding device if it does not already exist. You can then rename it and configure its parent object and visibility.
+
+If no site ID is provided, create the device manually:
+
 1. Open the **Plugins** menu, then **Energy** and **Solaredge**.
 2. Click **Add** and give the device a name.
 3. Enter the **SolarEdge site ID** that your account has access to.

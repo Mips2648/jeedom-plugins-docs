@@ -7,7 +7,7 @@ pluginId: emulatedRoku
 
 # Changelog
 
-## 2026-12-xx
+## 2026-12-08
 
 Première version
 

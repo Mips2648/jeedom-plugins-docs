@@ -7,8 +7,23 @@ pluginId: proxmox
 
 # Changelog
 
-## 2026-08-03
+## 2026-12-03
 
+- Ajout de règles de rétention des snapshots par âge et nombre, applicables manuellement, après création ou chaque jour
+- Configuration de la rétention des snapshots au niveau du plugin, avec possibilité de la surcharger par équipement
+- Tri chronologique de la liste des snapshots et exclusion de l'entrée `current`
+- Ajout du nombre de snapshots et d'une commande pour supprimer le plus ancien snapshot sur les VM et les conteneurs
+
+## 2026-12-01
+
+- Possibilité de configurer des tags de ressources proxmox à inclure; si configuré, uniquement les équipements correspondant seront créés dans Jeedom
+- Ajout de l'authentification par token API; [Voir documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}})
+- Ajout du hostname et du type d'OS sur la page de config d'une VM
+- Diverses optimisations
+- Proxmox v9 requis
+- Ajout compatibilité Debian 13 (Trixie)
+- Debian 12 & PHP 8.2+ requis
+- Jeedom v4.5 requis
 - Mise à jour de dépendances
 
 ## 2026-06-12
@@ -18,7 +33,7 @@ pluginId: proxmox
 
 ## 2025-11-08
 
-- Possibilité de configurer des tags de ressources proxmox à exclure, les équipements correspondant ne seront pas créé dans Jeedom
+- Possibilité de configurer des tags de ressources proxmox à exclure, les équipements correspondant ne seront pas créés dans Jeedom
 - Sauvegarde les tags définis sous proxmox sur les équipements Jeedom correspondant pour qu'ils puissent être utilisés dans la recherche sur le dashboard Jeedom
 
 ## 2025-08-11
@@ -94,7 +109,7 @@ pluginId: proxmox
   - Tri des ressources (même ordre que sous Proxmox: LXC, VM, stockage);
   - Possibilité d'exécuter les actions ((re)Démarrer, Pause, Arrêter...) sur les VMs et LXC depuis le panel;
 - Ajout de plus d'information de config sur les LXC
-- Ajout de commandes info sur les noeuds donnant le nombre de VM/LXC démarré et arrêté ([Voir la documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}}))
+- Ajout de commandes info sur les noeuds donnant le nombre de VM/LXC démarré et arrêté; ([Voir documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}}))
 - Ajout de la présentation en mode tableau de la liste des équipements pour Jeedom 4.2
 - Amélioration : Les équipements qui sont des templates de VM et de LXC ont une icône différente pour les identifier plus facilement
 - Amélioration : passage de la synchronisation en démon pour pouvoir augmenter la fréquence d'actualisation, celle-ci est paramétrable dans la configuration du plugin.
@@ -155,7 +170,7 @@ pluginId: proxmox
 ## 2019-11-05
 
 - Ajout d'information supplémentaire sur les équipements de stockage
-- Ajout d'une commande Backup pour les VMs (vérifier la documentation pour toutes les options)
+- Ajout d'une commande Backup pour les VMs; [Vérifiez la documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}}) pour toutes les options
 
 ## 2019-10-28
 
@@ -171,7 +186,7 @@ pluginId: proxmox
 
 - Ajout du support des containers linux (LXC)
 - Ajout d'une commande pour prendre un snapshot sur VM et LXC
-- Ajout d'une commande Démarrer, Arrêter et Arrêter immédiatement sur VM et LXC (voir la documentation)
+- Ajout d'une commande Démarrer, Arrêter et Arrêter immédiatement sur VM et LXC; [Voir documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}})
 - Ajout d'une commande Rafraichir sur VM et LXC
 - Fixe problème de connexion à Proxmox quand le certificat est invalide
 

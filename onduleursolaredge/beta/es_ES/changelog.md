@@ -7,10 +7,31 @@ pluginId: onduleursolaredge
 
 # Registro de cambios
 
-## 2026-08-19
+## 2026-12-06
 
-- Mejora de la fiabilidad en la recuperación de datos desde la API de SolarEdge
-- Mejor gestión de los errores de comunicación y de las respuestas no válidas de la API
+- Visualización y copia de la URL de redirección de OAuth en la configuración, con validación del acceso externo HTTPS
+- Reorganización de la configuración de la aplicación SolarEdge y comprobación de la información antes de establecer la conexión o actualizar el estado
+- Creación automática del equipo cuando SolarEdge proporciona un identificador de instalación tras realizar la conexión, sin crear duplicados
+- Mejora de los mensajes de respuesta de OAuth y redirección a los dispositivos tras una conexión correcta
+- Sustitución de jQuery y Bootbox en la configuración por las herramientas de Jeedom y las API DOM nativas
+- Mejora de los registros
+- Actualización de dependencias
+
+## 2026-10-28
+
+> **Atención**
+>
+> Migración a la API SolarEdge v2: esta versión introduce cambios incompatibles con la configuración anterior. Es necesario reconfigurar la conexión y los equipos; consulta la sección de migración de la documentación.
+
+- Se requiere Debian 12 y PHP 8.2 o superior
+- Sustitución de la clave API por una conexión OAuth con Client Id y Client Secret; renovación automática de los tokens
+- Desactivación de los antiguos equipos v1 y eliminación de las antiguas tareas de actualización
+- Configuración de varios parámetros de producción por equipo: potencia, energía por periodo y energía total
+- Selección del periodo y la unidad en función de los datos recuperados
+- Programación cron a nivel de equipo y de cada comando; eliminación del cálculo basado en la salida y la puesta del sol
+- Actualización de las características de la instalación y de los equipos
+- Extracción del último valor numérico disponible cuando los últimos puntos de medición son `null`, conservando los valores en cero
+- Actualización de la documentación sobre la configuración y la migración a la API v2
 
 ## 2026-06-12
 

@@ -7,8 +7,11 @@ pluginId: clicksend
 
 # Change log
 
-## 2026-08-03
+## 2026-10-18
 
+- Minor corrections
+- Debian 12 required
+- Debian 13 supported
 - Dependency update
 
 ## 2026-06-12
@@ -41,10 +44,6 @@ pluginId: clicksend
 ## 2024-06-21
 
 - Bug fix for cronDaily
-
-## 2024-06-01
-
-- Dependency update
 
 ## 2024-04-29
 

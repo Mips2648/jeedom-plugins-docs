@@ -7,7 +7,12 @@ pluginId: arlo
 
 # Changelog
 
-## 2026-09-04
+## 2026-12-01
+
+- Correction: le nom des commandes modes étaient écrasés à chaque synchronisation
+- Traductions des modes manquantes
+
+## 2026-10-11
 
 > **Attention**
 >
@@ -16,6 +21,7 @@ pluginId: arlo
 - Ajout du support de la Arlo Wired Floodlight Camera 2K
 - Renforcement de la cohérence et la sécurité du code pour PHP8
 - Amélioration de la résilience du code lors de l'accès aux dossiers d'enregistrements des caméras
+- Ajout d’un bouton permettant de réinitialiser complètement les dépendances en dernier recours lorsque l'installation échoue. Attention : cette opération est irréversible, même en restaurant un backup.
 - Correction d'un warning
 - Correction d'une fuite mémoire potentielle
 - Jeedom v4.5 requis

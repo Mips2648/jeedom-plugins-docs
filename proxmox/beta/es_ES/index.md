@@ -14,90 +14,118 @@ También cuenta con una página específica de estado que resume toda la informa
 
 # Versiones compatibles
 
-| Componente | Versión                     |
-|-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.4                      |
-| Proxmox   | >= 8.2 |
+| Componente | Versión |
+|-----------|---------------------------|
+| Debian    | Bookworm (12) y Trixie (13) |
+| Jeedom    | >= 4.5 |
+| PHP | >= 8.2 |
+| Proxmox   | >= 9.2 |
 
 # Instalación
 
 Para utilizar el plugin, debes descargarlo, instalarlo y activarlo como cualquier otro plugin de Jeedom.
 
-# Configuración de usuario de Proxmox
+# Configuración de Proxmox
 
-> **Consejo**
->
-> Se recomienda crear un usuario local específico para Jeedom, tal y como se describe aquí; por supuesto, existen otras configuraciones posibles, siempre y cuando Jeedom disponga de un usuario con acceso a los recursos de Proxmox que desees supervisar.
-
-Aquí no se va a explicar en detalle cómo crear un usuario de Proxmox, sino que solo se proporcionará la información principal; para obtener más detalles, es recomendable que consultes la documentación oficial de Proxmox.
+La cuenta de Proxmox que utilices debe tener acceso a los recursos que desees supervisar. Aquí no se describe en detalle cómo crear cuentas y permisos; consulta la documentación oficial de Proxmox para obtener más información.
 
 Esta configuración se realiza en el «centro de datos» desde la interfaz de Proxmox, en el menú «Permisos».
 
-## Creación de usuario
-
-En el menú Permisos > Usuarios, haz clic en «Añadir» y rellena la siguiente pantalla:
-
-![Usuario de Proxmox](../images/proxmox_user.png "Proxmox user")
-
-> **Importante**
->
-> Selecciona el ámbito «Servidor de autenticación de Proxmox VE»; de lo contrario, no podrás elegir la contraseña aquí.
-
-Anota el nombre de usuario y la contraseña que hayas elegido, ya que tendrás que configurarlos en el complemento.
-
 ## Asignación de permisos
 
-Hemos creado un nuevo usuario en Proxmox, pero aún no tiene acceso.
+El usuario o el token utilizado por Jeedom debe disponer de los permisos necesarios para las funciones que desees utilizar.
 
-En el menú principal «Permisos», haz clic en «Añadir» y, a continuación, en «Permisos de usuario», y rellena la siguiente pantalla según los permisos que quieras conceder a Jeedom (consulta la documentación de Proxmox para obtener más detalles):
+No se recomienda asignar el rol de «Administrador» al usuario o al token utilizado por Jeedom. Los privilegios mínimos necesarios para que funcionen todas las funciones del complemento son los siguientes:
 
-![Permisos de Proxmox](../images/proxmox_permissions.png "Proxmox permissions")
-
-No se recomienda asignar el rol de «Administrador» al usuario «Jeedom»; los privilegios mínimos necesarios para que funcionen todas las funciones del complemento son los siguientes:
-
-| Privilegios | Nodo: información | Nodo: acciones | KVM y LXC: información | KVM y LXC: acciones | KVM y LXC: copias de seguridad e instantáneas | Almacenamiento: información |
-|-------------------------|--------------|----------------|------------------|--------------------|------------------------------|-----------------|
+| Privilegios | Nodo: información | Nodo: acciones | VM y LXC: información | VM y LXC: acciones | VM y LXC: copias de seguridad e instantáneas | Almacenamiento: información |
+|-------------------------|--------------|----------------|-----------------|-------------------|-----------------------------|-----------------|
 | Datastore.Allocate | | | | | obligatorio | |
 | Datastore.AllocateSpace | | | | | obligatorio | |
 | Datastore.Audit | | | | | obligatorio | obligatorio |
 | Sys.Audit | obligatorio | obligatorio | | | | |
 | Sys.Modify | | obligatorio | | | | |
 | Sys.PowerMgmt | | obligatorio | | | | |
-| VM.Monitor | | | Requisitos | | | |
-| VM.Audit | | | requerido | requerido | | |
+| VM.Audit | | | necesario | necesario | | |
 | VM.Backup | | | | | Requisitos | |
 | VM.PowerMgmt | | | | obligatorio | | |
-| VM.Snapshot | | | | | obligatorio | |
+| VM.Snapshot | | | | | requerido | |
 
-Para limitar el acceso a lo estrictamente necesario, debe crear un nuevo rol personalizado (menú «Permisos» > «Roles»); asígnele un nombre y concédale los privilegios indicados anteriormente.
-A continuación, podrás asignar este rol al usuario a través del menú «Permisos» (en lugar del rol «Administrador», por tanto).
+Para limitar el acceso a lo estrictamente necesario, crea un rol personalizado en «Permisos» > «Roles» y, a continuación, asígnale los privilegios indicados anteriormente. Dependiendo del método de autenticación elegido, asignarás este rol al usuario, o bien al usuario propietario y al token de la API.
+
+Ejemplo:\
+![Creación del rol](../images/proxmox_role.png "Création du rôle")
 
 Encontrarás más información aquí: <https://pve.proxmox.com/wiki/User_Management>
+
+## Métodos de autenticación
+
+El complemento ofrece dos modos de autenticación: mediante token de API o mediante contraseña.
+
+> **Consejo**
+>
+> El método de autenticación recomendado es el token de API con la separación de privilegios activada. La autenticación mediante nombre de usuario y contraseña sigue siendo posible. En ambos casos, se recomienda crear un rol personalizado limitado a los privilegios que requiere el complemento, tal y como se indican en la tabla anterior.
+
+### API de Token
+
+Se recomienda este modo. Crea un token para el usuario de Proxmox que elijas en la gestión de tokens de dicho usuario. Mantén activada la separación de privilegios para que los derechos del token se puedan gestionar de forma independiente. Ten en cuenta que el token sigue estando limitado por los permisos de su propietario.
+
+> **Consejo**
+>
+> En este modo, es aceptable crear el token para el usuario `root@pam` siempre y cuando hayas limitado correctamente los permisos del token a lo estrictamente necesario para su uso en el complemento.
+
+Ejemplo:\
+![Creación del token](../images/proxmox_token.png "Création du token")
+
+Al crearlo, Proxmox muestra una sola vez el secreto del token. Cópialo inmediatamente para introducirlo en Jeedom.\
+En el complemento, introduce el nombre del usuario propietario en «Usuario», su reino en «Reino», el identificador del token en «ID del token» y el secreto que muestra Proxmox en «Secreto».
+
+> **Atención**
+>
+> Proxmox utiliza a veces los términos «Token ID» y «Token name» de forma intercambiable: pueden referirse al nombre elegido para el token (por ejemplo, `jeedom`) o a su identificador técnico completo, con el formato `[USER]@[REALM]![TOKEN_NAME]`. En el campo «Token ID» de Jeedom, introduce únicamente el nombre elegido, por ejemplo, `jeedom`.
+
+En «Permisos», comprueba que el usuario propietario del token disponga, como mínimo, de permisos equivalentes a los del rol personalizado (el usuario puede ser administrador). A continuación, añade un permiso para el propio token y asígnale el rol creado anteriormente. Con la separación de privilegios activada, los derechos efectivos del token son la intersección entre los derechos del propietario y los del token.
+
+![Token de permisos](../images/token_permissions.png "Permissions token")
+
+Consulta la documentación de Proxmox sobre los [tokens de la API](https://pve.proxmox.com/pve-docs/pve-admin-guide.html#pveum_tokens) y la [gestión de permisos](https://pve.proxmox.com/pve-docs/pve-admin-guide.html#pveum_permission_management) para conocer los detalles y las consecuencias de la separación de privilegios.
+
+### Nombre de usuario y contraseña
+
+Si eliges la autenticación mediante contraseña, crea una cuenta de Proxmox para Jeedom en «Permisos» > «Usuarios». Se recomienda utilizar una cuenta específica con una contraseña reservada para este fin.
+
+Al crearla, selecciona el ámbito «Proxmox VE authentication server» para configurar la contraseña en Proxmox:
+
+![Creación de usuario](../images/proxmox_user.png "Création de l'utilisateur")
+
+Anota el nombre de usuario, el reino y la contraseña para introducirlos en la configuración del complemento. No actives la autenticación de dos factores (2FA) para esta cuenta: el modo de autenticación mediante contraseña del complemento no la admite.
+
+En el menú principal «Permisos», haz clic en «Añadir» y, a continuación, en «Permisos de usuario» para asignar un rol (consulta la documentación de Proxmox para obtener más detalles):
+
+![Permisos de usuario](../images/user_permissions.png "Permissions utilisateur")
 
 # Configuración del complemento
 
 Hay que introducir la siguiente información en la configuración del complemento:
 
-- Dirección IP de tu servidor (o de uno de los nodos del clúster, si tienes varios). Puedes configurar una lista de direcciones IP para cada uno de los nodos **de un mismo clúster o centro de datos**, separadas por una coma.
+- Nombre de host, dominio o dirección IP de tu servidor (o de uno de los nodos del clúster si tienes varios). Puede configurar una lista de valores para cada uno de los nodos **de un mismo clúster o centro de datos**, separados por una coma; por ejemplo: `pve1,pve2,192.168.0.100,192.168.0.200`
 - el puerto, tan diferente del puerto predeterminado (8006)
-- un nombre de usuario y su contraseña
-- el dominio de autenticación del usuario, tan diferente de «pve» ( = «Proxmox VE authentication server», dominio predeterminado para los usuarios creados localmente en Proxmox; véase la documentación de Proxmox)
+- un nombre de usuario y su dominio de autenticación, tan diferente de «pve» (que significa «Proxmox VE authentication server», el dominio predeterminado para los usuarios creados localmente en Proxmox)
+- el ID del token y la clave secreta (modo recomendado),
+- o la contraseña del usuario de Proxmox
+
+Si se han rellenado tanto el «Token ID» como el «Secret», el complemento utiliza el token, aunque también se haya configurado una contraseña. Para utilizar la contraseña, deja vacíos ambos campos del token. No se utiliza un token incompleto.
 
 ![Configuración del complemento](../images/plugin_config.png "Configuration plugin")
 
-Puedes comprobar si la configuración del plugin es correcta a través de la página de estado (menú Análisis > Estado)
+Puedes definir etiquetas que se deben incluir o excluir para filtrar las nuevas máquinas virtuales y los nuevos contenedores creados en Jeedom. Si se configuran etiquetas para su inclusión, solo se crearán los recursos que tengan al menos una de esas etiquetas. No se creará ningún recurso que tenga una etiqueta excluida.
 
-![Complemento de salud](../images/plugin_health.png "Santé plugin")
+También puedes elegir el objeto principal por defecto al que vincular los dispositivos para no tener que moverlos después. El complemento no lo asignará si ya existe un dispositivo con el mismo nombre en ese objeto.
 
-Si la conexión se establece correctamente, se mostrará la versión de tu servidor Proxmox.
+Por fin puedes ajustar el intervalo de actualización de la información, que por defecto es de 30 segundos.
 
-También puedes configurar el objeto en el que se crearán los dispositivos para no tener que moverlos después. El complemento intentará asignar el objeto principal al dispositivo, salvo que ya exista un dispositivo con el mismo nombre para ese objeto.
+Guarda la configuración después de cada modificación antes de iniciar el demonio. Si la configuración es correcta, su estado seguirá siendo «OK».
 
-Por último, puedes elegir el intervalo de actualización de la información, que por defecto es de 30 segundos.
-
-También puedes activar el panel del tablero de control, al que podrás acceder a través del menú *Inicio*
-
+También puedes activar el panel del tablero de control, al que podrás acceder a través del menú *Inicio*:\
 ![Panel de menú](../images/panel_menu.png "Menu panel")
 
 # Panel
@@ -132,6 +160,14 @@ También están disponibles los siguientes comandos de acción:
 
 Existen varios comandos de información que muestran, entre otros datos, el estado, el número de CPU y su uso, la memoria total y su uso, el tiempo de actividad, y las direcciones IPv4 e IPv6.
 
+El comando **Lista de instantáneas** contiene sus nombres separados por comas, de la más antigua a la más reciente. El comando **Número de instantáneas** indica su número. La entrada `current` de Proxmox queda excluida de ambos comandos. Las instantáneas sin fecha se sitúan al final de la lista.
+
+En la configuración de cada máquina virtual o contenedor, la retención permite definir una antigüedad máxima en días y un número máximo de instantáneas. Un valor de `0` desactiva la regla correspondiente; por defecto, ambas reglas están desactivadas. Cuando ambas están activas, se eliminan las instantáneas que superan la antigüedad establecida y, a continuación, las más antiguas si es necesario para respetar el número máximo.
+
+La retención se puede iniciar tras la creación de una instantánea por parte del complemento, una vez que la tarea de Proxmox haya finalizado con éxito, y/o cada día durante la ejecución diaria de la tarea programada del complemento para tener en cuenta las instantáneas creadas fuera de Jeedom. Los dispositivos desactivados y las plantillas no se procesan.
+
+Las eliminaciones son irreversibles. Se registran en el registro y se llevan a cabo una por una tras la confirmación de la tarea anterior. Si falta una fecha, si la lista no está disponible o si una tarea falla o caduca, el proceso se detiene. Los límites se aplican a todas las instantáneas del equipo, incluidas las creadas fuera del complemento.
+
 > **Consejo**
 >
 > Para rastrear las direcciones IP, es necesario instalar el agente de Proxmox en las máquinas virtuales y activarlo (véase la documentación de Proxmox). Este agente también garantizará un estado estable de tu máquina virtual durante las copias de seguridad y las instantáneas.
@@ -144,6 +180,8 @@ También están disponibles los siguientes comandos de acción:
 - **Pausa**: Suspende la máquina virtual o el contenedor
 - **Reanudar**: Reinicia la máquina virtual o el contenedor tras haber estado en suspenso
 - **Instantánea**: permite realizar una instantánea; se puede asignar un nombre a la instantánea (opcional) y una descripción (también opcional). El nombre debe estar compuesto exclusivamente por letras y números, así como por el carácter de guión bajo (_), y debe comenzar por una letra. Si no se proporciona ningún nombre o si el nombre no es válido, el complemento generará un nombre aleatorio. En el caso de las máquinas virtuales, también es posible elegir si se incluye o no la RAM al utilizar el comando en un escenario.
+- **Eliminar la instantánea más antigua**: recupera la lista actual de Proxmox y elimina la instantánea más antigua. Si no hay ninguna instantánea o falta una fecha, no se realiza ninguna eliminación.
+- **Aplicar la retención de instantáneas**: aplica inmediatamente, en segundo plano, las reglas de retención configuradas para el equipo. El comando para eliminar la más antigua sigue siendo independiente de estas reglas.
 - **Copia de seguridad**: permite realizar una copia de seguridad. Este comando (de tipo «mensaje») tiene un campo «email» que puede contener una dirección de correo electrónico a la que se enviará una notificación una vez finalizada la copia de seguridad (el correo lo envía tu servidor Proxmox) y un campo «Options» en el que hay que indicar cada opción deseada en el formato *opción=valor* (utiliza un espacio para separar varias opciones; consulta la tabla siguiente para ver la lista de opciones disponibles); ejemplo: `mode=snapshot compress=zstd mailnotification=failure`
 
 | Nombre | Descripción | Formato | Valor por defecto |

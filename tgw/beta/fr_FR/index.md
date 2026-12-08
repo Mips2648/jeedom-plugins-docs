@@ -25,11 +25,12 @@ Je vous invite également à consulter [cette documentation](https://mips2648.gi
 
 > **Important**
 >
-> L'installation d'antenne sur **Debian Buster (10) n'est plus supportée**. Pour installer une antenne, il est obligatoire d'avoir à disposition une machine sous **Debian Bullseye (11) ou Debian Bookworm (12)** (ou équivalent raspbian pour raspberry).
+> L'installation d'antenne sur **Debian Bullseye (11) n'est plus supportée**. Pour installer une antenne, il est obligatoire d'avoir à disposition une machine sous **Debian Bookworm (12)** minimum (ou équivalent raspbian pour raspberry).
 
 | Composant | Version                     |
 |-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
+| Debian    | Bookworm(12) & Trixie(13)   |
+| PHP       | >= 8.2                      |
 | Jeedom    | >= 4.5                      |
 
 # Installation
@@ -116,13 +117,19 @@ Il est possible d'effectuer plusieurs configurations, une par ligne.
 
 Pour savoir comment obtenir cette IRK pour les appareils Apple, veuillez consulter [cette documentation](https://gateway.theengs.io/use/use.html#getting-identity-resolving-key-irk-for-apple-watch-iphone-ipad-and-airpods).
 
+### Liste noire Bluetooth
+
+Le champ *Liste noire Bluetooth* permet d'ignorer des appareils à partir de leur adresse MAC. Saisissez une adresse MAC par ligne ou séparez-les par des virgules. Les appareils listés seront ignorés par l'antenne ; les autres restent autorisés. Laissez le champ vide pour ne pas appliquer de liste noire.
+
 # Les commandes
 
-Chaque antenne dispose de 3 commandes:
+Chaque antenne dispose des commandes suivantes:
 
 - **Online** commande info/binaire indiquant si l'antenne est en ligne ou non. "En ligne" veut dire connecté au broker et à l'écoute de périphérique Bluetooth.
-- **Redémarrer** action permettant de (re)démarrer l'antenne si nécessaire
+- **Redémarrer** action permettant de (re)démarrer l'antenne si nécessaire. Cela va redémarrer le service Bluetooth et le service TheengsGateway
+- **Réinitialiser l'adaptateur Bluetooth** action qui met hors service l'adaptateur Bluetooth sélectionné dans la configuration de l'équipement (hci0 par défaut), attend une seconde, le réactive, puis redémarre le service TheengsGateway pour qu'il se reconnecte à l'adaptateur.
 - **Stop** action permettant d'arrêter l'antenne si nécessaire
+- **Nettoyer le log distant** commande disponible en mode SSH. Elle applique la rotation au log du service sur l'antenne distante, puis récupère le log actualisé dans Jeedom.
 
 # Annexe: comment créer un utilisateur sous Debian et lui donner les droits sudo
 

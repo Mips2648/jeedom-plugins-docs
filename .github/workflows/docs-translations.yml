@@ -31,6 +31,7 @@ jobs:
               bticino,
               clicksend,
               designImgSwitch,
+              emulatedRoku,
               fail2ban,
               gardena,
               gotify,
@@ -51,6 +52,7 @@ jobs:
               SmartMeterP1,
               stockexchange,
               tgw,
+              urbanhello,
               vaillantmultimatic,
               vmczehnder,
               worxLandroidS

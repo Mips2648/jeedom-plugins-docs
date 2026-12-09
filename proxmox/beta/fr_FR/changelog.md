@@ -13,9 +13,6 @@ pluginId: proxmox
 - Configuration de la rétention des snapshots au niveau du plugin, avec possibilité de la surcharger par équipement
 - Tri chronologique de la liste des snapshots et exclusion de l'entrée `current`
 - Ajout du nombre de snapshots et d'une commande pour supprimer le plus ancien snapshot sur les VM et les conteneurs
-
-## 2026-12-01
-
 - Possibilité de configurer des tags de ressources proxmox à inclure; si configuré, uniquement les équipements correspondant seront créés dans Jeedom
 - Ajout de l'authentification par token API; [Voir documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}})
 - Ajout du hostname et du type d'OS sur la page de config d'une VM

@@ -7,7 +7,7 @@ pluginId: proxmox
 
 # Changelog
 
-## 2026-12-03
+## 2026-12-10
 
 - Ajout de règles de rétention des snapshots par âge et nombre, applicables manuellement, après création ou chaque jour
 - Configuration de la rétention des snapshots au niveau du plugin, avec possibilité de la surcharger par équipement

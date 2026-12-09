@@ -7,6 +7,11 @@ pluginId: portainer
 
 # Changelog
 
+## 2026-10-09
+
+- Jeedom v4.5 requis
+- Mise à jour de dépendances
+
 ## 2026-06-12
 
 - Mise en place d'un nouveau flux de déploiement pour la documentation

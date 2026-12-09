@@ -7,6 +7,11 @@ pluginId: miele
 
 # Change log
 
+## 2026-12-10
+
+- Jeedom v4.5 required
+- Dependency update
+
 ## 2026-06-12
 
 - Implementation of a new deployment workflow for documentation

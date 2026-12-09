@@ -7,6 +7,13 @@ pluginId: gardena
 
 # Change log
 
+## 2026-12-10
+
+- Minor corrections
+- Debian 12 required
+- Jeedom v4.5 required
+- Dependency update
+
 ## 2026-06-12
 
 - Implementation of a new deployment workflow for documentation

@@ -7,7 +7,7 @@ pluginId: onduleursolaredge
 
 # Changelog
 
-## 2026-12-06
+## 2026-12-11
 
 - Affichage et copie de l'URL de redirection OAuth dans la configuration, avec validation de l'accès externe HTTPS
 - Réorganisation de la configuration de l'application SolarEdge et vérification des informations avant la liaison ou l'actualisation du statut

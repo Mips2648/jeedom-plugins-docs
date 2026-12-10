@@ -7,6 +7,10 @@ pluginId: proxmox
 
 # Changelog
 
+## 2026-12-11
+
+- Ajout d'une commande sur les noeuds pour prendre un snapshot des VM et conteneurs actifs
+
 ## 2026-12-10
 
 - Ajout de règles de rétention des snapshots par âge et nombre, applicables manuellement, après création ou chaque jour

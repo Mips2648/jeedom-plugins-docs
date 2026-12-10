@@ -7,7 +7,7 @@ pluginId: vaillantmultimatic
 
 # Changelog
 
-## 2026-11-02
+## 2026-12-11
 
 - Correction de la gestion du renouvellement de l'authentification myVaillant qui pouvait mettre le démon en erreur jusqu'à son redémarrage
 - Mise à jour de dépendances

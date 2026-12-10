@@ -7,7 +7,7 @@ pluginId: stockexchange
 
 # Registro de cambios
 
-# 2026-11-29
+# 2026-12-11
 
 - Incorporación de una descripción automática del cron
 - Incorporación y aclaración de registros

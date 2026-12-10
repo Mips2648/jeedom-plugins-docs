@@ -7,7 +7,7 @@ pluginId: miele
 
 # Registro de cambios
 
-## 2026-10-09
+## 2026-12-10
 
 - Se requiere Jeedom v4.5
 - Actualización de dependencias

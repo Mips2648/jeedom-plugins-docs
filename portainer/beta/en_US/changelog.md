@@ -7,7 +7,7 @@ pluginId: portainer
 
 # Change log
 
-## 2026-10-09
+## 2026-12-10
 
 - Jeedom v4.5 required
 - Dependency update

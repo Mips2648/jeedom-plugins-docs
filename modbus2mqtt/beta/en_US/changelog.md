@@ -7,7 +7,7 @@ pluginId: modbus2mqtt
 
 # Change log
 
-## 2026-11-16
+## 2026-12-10
 
 - Minor corrections
 - Jeedom v4.5 required

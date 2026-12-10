@@ -14,90 +14,118 @@ It also features a dedicated health page that summarizes all the information abo
 
 # Supported Versions
 
-| Component | Version                     |
-|-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.4                      |
-| Proxmox   | >= 8.2 |
+| Component | Version |
+|-----------|---------------------------|
+| Debian    | Bookworm (12) & Trixie (13) |
+| Jeedom    | >= 4.5 |
+| PHP | >= 8.2 |
+| Proxmox   | >= 9.2 |
 
 # Installation
 
 To use the plugin, you must download, install, and activate it just like any other Jeedom plugin.
 
-# Proxmox User Configuration
+# Proxmox Configuration
 
-> **Tip**
->
-> It is recommended that you create a local user specifically for Jeedom, and that is what is documented here. Of course, other configurations are possible as long as Jeedom has a user with access to the Proxmox resources you want to monitor.
-
-Creating a Proxmox user will not be covered in detail here; only the main points will be covered. It is best to refer to the official Proxmox documentation for details.
+The Proxmox account you use must have access to the resources you want to monitor. Creating accounts and setting permissions is not described in detail here; see the official Proxmox documentation for more information.
 
 This configuration is done on the "datacenter" in the Proxmox interface, under the "Permissions" menu
 
-## User Creation
-
-In the Permissions > Users menu, click "Add" and fill out the following screen:
-
-![Proxmox user](../images/proxmox_user.png "Proxmox user")
-
-> **Important**
->
-> Select the "Proxmox VE authentication server" realm; otherwise, you will not be able to choose a password here.
-
-Make a note of the username and password you chose; you'll need to enter them when configuring the plugin.
-
 ## Permission Assignment
 
-We created a new user in Proxmox, but this user still doesn't have any access.
+The user or token used by Jeedom must have the necessary permissions for the features you want to use.
 
-In the "Permissions" main menu, click "Add," then "User permission," and fill out the next screen according to the permissions you want to grant to Jeedom (see the Proxmox documentation for more details):
+It is not recommended to assign the "Administrator" role to the user or token used by Jeedom. The minimum privileges required for all plugin features to function are as follows:
 
-![Proxmox permissions](../images/proxmox_permissions.png "Proxmox permissions")
-
-It is not recommended to assign the "Administrator" role to the "Jeedom" user; the minimum privileges required for all plugin features to function are as follows:
-
-| Permissions | Node: Info | Node: Actions | KVM & LXC: Info | KVM & LXC: Actions | KVM & LXC: Backup & Snapshot | Storage: Info |
-|-------------------------|--------------|----------------|------------------|--------------------|------------------------------|-----------------|
+| Privileges | Node: Info | Node: Actions | VM & LXC: Info | VM & LXC: Actions | VM & LXC: Backup & Snapshot | Storage: Info |
+|-------------------------|--------------|----------------|-----------------|-------------------|-----------------------------|-----------------|
 | Datastore.Allocate | | | | | required | |
 | Datastore.AllocateSpace | | | | | required | |
 | Datastore.Audit | | | | | required | required |
 | Sys.Audit | required | required | | | | |
 | Sys.Modify | | required | | | | |
 | Sys.PowerMgmt | | required | | | | |
-| VM.Monitor | | | required | | | |
 | VM.Audit | | | required | required | | |
 | VM.Backup | | | | | required | |
 | VM.PowerMgmt | | | | required | | |
 | VM.Snapshot | | | | | required | |
 
-To limit access to only what is strictly necessary, you must create a new custom role (go to the "Permissions" menu > "Roles"); give it a name and grant the privileges listed above.
-You can then assign this role to the user via the "Permissions" menu (instead of the "Administrator" role).
+To limit access to only what is strictly necessary, create a custom role in "Permissions" > "Roles," then grant it the privileges listed above. Depending on the authentication mode you choose, you will assign this role to the user, or to the owner user and the API token.
+
+Example:\
+![Creating the role](../images/proxmox_role.png "Création du rôle")
 
 You can find more information here: <https://pve.proxmox.com/wiki/User_Management>
+
+## Authentication Modes
+
+The plugin offers two authentication modes: via API token or password.
+
+> **Tip**
+>
+> The recommended mode of authentication is the API token with privilege separation enabled. Authentication via username and password is still possible. In both cases, it is recommended to create a custom role limited to the privileges required by the plugin, as listed in the table above.
+
+### Token API
+
+This mode is recommended. Create a token for the Proxmox user of your choice in that user's token management settings. Leave "Separation of Privileges" enabled so that the token's permissions can be managed independently. Please note that the token remains limited by its owner's permissions.
+
+> **Tip**
+>
+> In this mode, it is acceptable to create the token for the `root@pam` user if you have strictly limited the token's access to what is strictly necessary for your use within the plugin.
+
+Example:\
+![Token Creation](../images/proxmox_token.png "Création du token")
+
+When you create it, Proxmox displays the token secret only once. Copy it immediately so you can enter it in Jeedom.\
+In the plugin, enter the owner's username in "User," their realm in "Realm," the token ID in "Token ID," and the secret displayed by Proxmox in "Secret."
+
+> **Attention**
+>
+> Proxmox sometimes uses the terms “Token ID” and “Token name” interchangeably: they can refer to the name chosen for the token (for example, `jeedom`) or its full technical identifier, in the format `[USER]@[REALM]![TOKEN_NAME]`. In the “Token ID” field in Jeedom, enter only the chosen name, for example `jeedom`.
+
+In "Permissions," verify that the user who owns the token has permissions at least equivalent to those of the custom role (the user may be an administrator). Then add a permission for the token itself and assign it the role you created earlier. With privilege separation enabled, the token's actual permissions are the intersection of the owner's permissions and the token's permissions.
+
+![Permissions token](../images/token_permissions.png "Permissions token")
+
+See the Proxmox documentation on [API tokens](https://pve.proxmox.com/pve-docs/pve-admin-guide.html#pveum_tokens) and [permission management](https://pve.proxmox.com/pve-docs/pve-admin-guide.html#pveum_permission_management) for details and the effects of privilege separation.
+
+### Username and password
+
+If you choose password authentication, create a Proxmox account for Jeedom under "Permissions" > "Users." We recommend using a dedicated account with a password reserved for this purpose.
+
+When creating the account, select the "Proxmox VE authentication server" realm to set the password in Proxmox:
+
+![User Creation](../images/proxmox_user.png "Création de l'utilisateur")
+
+Save the username, realm, and password to enter them in the plugin's configuration. Do not enable two-factor authentication (2FA) for this account: it is not supported by the plugin's password-based authentication mode.
+
+In the "Permissions" main menu, click "Add" and then "User permission" to assign a role (see the Proxmox documentation for more details):
+
+![User Permissions](../images/user_permissions.png "Permissions utilisateur")
 
 # Plugin configuration
 
 You must enter the following information in the plugin's configuration:
 
-- Your server's IP address (or that of one of the cluster nodes, if you have multiple). You can configure a comma-separated list of IP addresses for each node **in the same cluster or data center**.
+- Hostname, domain, or IP address of your server (or one of the nodes in the cluster if you have multiple). You can configure a comma-separated list of values for each node **in the same cluster or data center**; for example: `pve1,pve2,192.168.0.100,192.168.0.200`
 - a port that is different from the default port (8006)
-- a username and password
-- the user authentication realm, which is different from "pve" (="Proxmox VE authentication server," the default realm for users created locally on Proxmox; see the Proxmox documentation)
+- a username and its authentication realm, which is different from "pve" (="Proxmox VE authentication server," the default realm for users created locally on Proxmox)
+- the Token ID and secret (recommended mode),
+- or the Proxmox user password
+
+If both the Token ID and Secret are entered, the plugin uses the token, even if a password is also configured. To use the password, clear both token fields. An incomplete token is not used.
 
 ![Plugin configuration](../images/plugin_config.png "Configuration plugin")
 
-You can check whether the plugin is configured correctly using the Health page (Analysis > Health menu)
+You can define tags to include or exclude in order to filter new virtual machines and containers created in Jeedom. If tags are configured for inclusion, only resources bearing at least one of these tags will be created. A resource bearing an excluded tag will not be created.
 
-![Health plugin](../images/plugin_health.png "Santé plugin")
+You can also choose the default parent object to which the devices will be linked so that you don't have to move them later. The plugin will not assign them if a device with the same name already exists in that object.
 
-If the connection is successful, the version of your Proxmox server will be displayed.
+You can now adjust the refresh interval for information, which defaults to 30 seconds.
 
-You can also configure the object in which the devices will be created so you don't have to move them later. The plugin will attempt to assign the parent to the device unless a device with the same name already exists for that object.
+Save the configuration after each change before starting the daemon. If your configuration is correct, its status will remain "OK."
 
-Finally, you can choose the refresh interval for the information, which is set to 30 seconds by default.
-
-You can also enable the dashboard panel, which will be accessible via the *Home* menu
-
+You can also enable the dashboard panel, which will be accessible via the *Home* menu:\
 ![Menu panel](../images/panel_menu.png "Menu panel")
 
 # Panel
@@ -132,6 +160,14 @@ The following action commands are also available:
 
 There are several info commands that provide, among other things, the system status, the number of CPUs and their usage, total memory and memory usage, uptime, and IPv4 and IPv6 addresses.
 
+The **List of Snapshots** command returns their names separated by commas, from oldest to newest. The **Number of Snapshots** command returns their count. The Proxmox `current` entry is excluded from both commands. Snapshots without a date are placed at the end of the list.
+
+In the configuration of each VM or container, retention allows you to set a maximum age in days and a maximum number of snapshots. A value of `0` disables the corresponding rule; by default, both rules are disabled. When both are active, snapshots that exceed the age limit are deleted, followed by the oldest ones if necessary to comply with the maximum number.
+
+Retention can be triggered after the plugin creates a snapshot, once the Proxmox task has completed successfully, and/or every day during the plugin’s daily cron job to account for snapshots created outside of Jeedom. Disabled devices and templates are not processed.
+
+Deletions are irreversible. They are logged and performed one by one after the previous task is confirmed. If a date is missing, if the list is unavailable, or if a task fails or expires, the process stops. The limits apply to all device snapshots, including those created outside the plugin.
+
 > **Tip**
 >
 > To track IP addresses, you need to install the Proxmox agent on the VMs and enable it (see the Proxmox documentation). This agent will also ensure that your VM remains stable during backups and snapshots.
@@ -144,6 +180,8 @@ The following action commands are also available:
 - **Pause**: Pauses the virtual machine or container
 - **Resume**: Restarts the virtual machine or container after it has been suspended
 - **Snapshot**: Allows you to take a snapshot; you can provide a name for the snapshot (optional) and a description (also optional). The name must consist solely of letters, numbers, and the underscore (_) character, and must begin with a letter. If no name is provided or if the name is invalid, the plugin will generate a random name. For VMs, you can also choose whether or not to include RAM when using this command in a scenario.
+- **Delete the oldest snapshot**: Retrieves the current list from Proxmox and deletes the oldest snapshot. If no snapshots exist or if a date is missing, no deletion is performed.
+- **Apply snapshot retention**: Immediately applies the retention rules configured for the device in the background. The command to delete the oldest snapshot remains independent of these rules.
 - **Backup**: allows you to create a backup. This command (of the "message" type) has an 'email' field that can contain an email address to which a notification will be sent once the backup is complete (email sent by your Proxmox server) and an 'Options' field in which you must specify each desired option in the format *option=value* (use a space to separate multiple options; see the table below for a list of available options); example: `mode=snapshot compress=zstd mailnotification=failure`
 
 | Name | Description | Format | Default value |

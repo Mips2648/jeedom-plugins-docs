@@ -7,7 +7,7 @@ pluginId: gardena
 
 # Change log
 
-## 2026-10-08
+## 2026-12-10
 
 - Minor corrections
 - Debian 12 required

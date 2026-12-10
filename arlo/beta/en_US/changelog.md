@@ -7,7 +7,7 @@ pluginId: arlo
 
 # Change log
 
-## 2026-12-01
+## 2026-12-10
 
 - Correction: The names of the mode commands were overwritten with each synchronization
 - Missing mode translations

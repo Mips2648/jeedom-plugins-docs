@@ -7,6 +7,12 @@ pluginId: modbus2mqtt
 
 # Change log
 
+## 2026-12-10
+
+- Minor corrections
+- Jeedom v4.5 required
+- Dependency update
+
 ## 2026-06-12
 
 - Implementation of a new deployment workflow for documentation

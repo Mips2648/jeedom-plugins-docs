@@ -7,9 +7,12 @@ pluginId: vaillantmultimatic
 
 # Change log
 
-## 2026-08-18
+## 2026-12-11
 
+- Fixed an issue with myVaillant authentication renewal handling that could cause the daemon to malfunction until it was restarted
+- Various optimizations
 - Dependency update
+- Debian 12 & PHP 8.2+ required
 
 ## 2026-06-12
 

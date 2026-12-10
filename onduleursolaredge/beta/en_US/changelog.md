@@ -7,7 +7,7 @@ pluginId: onduleursolaredge
 
 # Change log
 
-## 2026-12-06
+## 2026-12-11
 
 - Display and copy the OAuth redirect URL in the configuration, with HTTPS external access validation
 - Reorganize the SolarEdge app configuration and verify the information before linking or updating the status

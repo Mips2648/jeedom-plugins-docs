@@ -155,6 +155,7 @@ Les commandes actions suivantes sont également disponibles:
 - **Arrêter le noeud**: Arrête toutes les VMS et le noeud
 - **Démarrer tout**: Démarre toutes les machines et les containers qui ont l'option "Démarrage automatique" activée
 - **Arrêter tout**: Arrête toutes les machines virtuelles et les containers
+- **Snapshot VM et CT actifs** : lance un snapshot de chaque équipement VM et conteneur du noeud dont le statut est en cours d'exécution. La rétention après création s'applique si elle est activée.
 
 ## Les machines virtuelles & containers
 

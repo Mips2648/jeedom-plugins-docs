@@ -138,7 +138,11 @@ Le panel est très complet, il offre une vue globale de toute les ressources pro
 
 Dès que la configuration du plugin sera terminée, le démon devrait démarrer et essaiera de se connecter à Proxmox selon le délai configuré afin de synchroniser les informations.
 
-Tous les équipements auxquels le plugin a accès seront automatiquement créés dans Jeedom et activé, il n'est pas possible de créer un équipement manuellement. Le nom des équipements n'est pas modifiable sous Jeedom, il correspondra toujours au nom sous Proxmox. Un équipement ne sera jamais supprimé automatiquement mais il sera désactivé.
+Les équipements correspondant aux ressources auxquelles le plugin a accès sont automatiquement créés dans Jeedom et activés, sous réserve des filtres de tags configurés. Il n'est pas possible de créer un équipement manuellement. Le nom des équipements n'est pas modifiable sous Jeedom : il correspond au nom sous Proxmox.
+
+La case **Activer** d'un équipement est en lecture seule : son état est géré par le plugin lors de la synchronisation. Un équipement est activé lorsque sa ressource figure dans la liste récupérée depuis Proxmox et désactivé lorsqu'elle n'y figure plus. Il n'est jamais supprimé automatiquement et sera réactivé si sa ressource réapparaît. Cet état est indépendant du statut de la ressource : une VM ou un container arrêté reste activé dans Jeedom tant que sa ressource est présente.
+
+Les tags à inclure ou à exclure filtrent uniquement la création de nouveaux équipements. Modifier ces tags ne désactive pas les équipements déjà créés.
 
 Il est possible de faire une synchronisation manuelle via le bouton dans la page des équipements.
 

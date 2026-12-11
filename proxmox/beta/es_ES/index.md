@@ -138,7 +138,11 @@ El panel es muy completo y ofrece una visión general de todos los recursos de P
 
 En cuanto se haya completado la configuración del complemento, el demonio debería iniciarse e intentará conectarse a Proxmox según el intervalo configurado para sincronizar la información.
 
-Todos los dispositivos a los que tiene acceso el complemento se crearán automáticamente en Jeedom y se activarán; no es posible crear un dispositivo manualmente. El nombre de los dispositivos no se puede modificar en Jeedom, siempre coincidirá con el nombre que tienen en Proxmox. Un dispositivo nunca se eliminará automáticamente, sino que se desactivará.
+Los dispositivos correspondientes a los recursos a los que tiene acceso el complemento se crean automáticamente en Jeedom y se activan, siempre que se respeten los filtros de etiquetas configurados. No es posible crear un dispositivo manualmente. El nombre de los dispositivos no se puede modificar en Jeedom: coincide con el nombre que tienen en Proxmox.
+
+La casilla **Activar** de un dispositivo es de solo lectura: su estado lo gestiona el complemento durante la sincronización. Un dispositivo se activa cuando su recurso aparece en la lista obtenida de Proxmox y se desactiva cuando ya no aparece en ella. Nunca se elimina automáticamente y se reactivará si su recurso vuelve a aparecer. Este estado es independiente del estado del recurso: una máquina virtual o un contenedor detenido permanece activado en Jeedom mientras su recurso esté presente.
+
+Las etiquetas que se incluyan o se excluyan solo filtran la creación de nuevos dispositivos. Modificar estas etiquetas no desactiva los dispositivos ya creados.
 
 Es posible realizar una sincronización manual mediante el botón de la página de dispositivos.
 
@@ -155,6 +159,7 @@ También están disponibles los siguientes comandos de acción:
 - **Detener el nodo**: Detiene todos los VMS y el nodo
 - **Iniciar todo**: Inicia todas las máquinas y contenedores que tengan activada la opción «Inicio automático».
 - **Detener todo**: Detiene todas las máquinas virtuales y los contenedores
+- **Instantáneas de VM y CT activas**: crea una instantánea de cada equipo VM y contenedor del nodo cuyo estado sea «en ejecución». Se aplica el periodo de retención tras la creación si está activado.
 
 ## Máquinas virtuales y contenedores
 

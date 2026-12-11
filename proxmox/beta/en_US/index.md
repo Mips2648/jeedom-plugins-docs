@@ -138,7 +138,11 @@ The dashboard is very comprehensive, offering a complete overview of all Proxmox
 
 Once the plugin configuration is complete, the daemon should start and attempt to connect to Proxmox at the configured interval to synchronize the information.
 
-All devices accessible to the plugin will be automatically created in Jeedom and enabled; it is not possible to create a device manually. Device names cannot be changed in Jeedom; they will always match the names in Proxmox. A device will never be automatically deleted, but it will be disabled.
+Devices corresponding to the resources accessible by the plugin are automatically created in Jeedom and enabled, subject to the configured tag filters. It is not possible to create a device manually. Device names cannot be edited in Jeedom; they correspond to the names in Proxmox.
+
+The **Enable** checkbox for a device is read-only: its status is managed by the plugin during synchronization. A device is enabled when its resource appears in the list retrieved from Proxmox and disabled when it no longer appears there. It is never automatically deleted and will be re-enabled if its resource reappears. This status is independent of the resource’s status: a stopped VM or container remains enabled in Jeedom as long as its resource is present.
+
+The tags to include or exclude only filter the creation of new devices. Changing these tags does not disable devices that have already been created.
 
 You can perform a manual synchronization using the button on the devices page.
 
@@ -155,6 +159,7 @@ The following action commands are also available:
 - **Shut down the node**: Shuts down all VMSs and the node
 - **Start All**: Starts all machines and containers that have the "Autostart" option enabled
 - **Shut Everything Down**: Shuts down all virtual machines and containers
+- **Active VM and Container Snapshots**: Takes a snapshot of every VM and container on the node that is currently running. Retention after creation applies if enabled.
 
 ## Virtual Machines & Containers
 

@@ -7,6 +7,10 @@ pluginId: proxmox
 
 # Registro de cambios
 
+## 2026-12-11
+
+- Se ha añadido un comando en los nodos para realizar una instantánea de las máquinas virtuales y los contenedores activos
+
 ## 2026-12-10
 
 - Incorporación de reglas de retención de instantáneas por antigüedad y número, aplicables manualmente, tras su creación o cada día

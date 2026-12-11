@@ -7,6 +7,10 @@ pluginId: proxmox
 
 # Change log
 
+## 2026-12-11
+
+- Added a command to the nodes to take a snapshot of active VMs and containers
+
 ## 2026-12-10
 
 - Add rules for retaining snapshots based on age and number, which can be applied manually, after creation, or daily

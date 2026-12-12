@@ -7,9 +7,12 @@ pluginId: proxmox
 
 # Changelog
 
-## 2026-12-11
+## 2026-12-12
 
 - Ajout d'une commande sur les noeuds pour prendre un snapshot des VM et conteneurs actifs
+- Ajout de log lors de l’activation ou de la désactivation automatique d’un équipement
+- Ajout d’une vérification de la version de Proxmox sur la page santé
+- Vérification et log de la version de Proxmox au démarrage du démon
 
 ## 2026-12-10
 

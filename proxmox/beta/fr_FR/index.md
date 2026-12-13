@@ -77,7 +77,7 @@ Exemple:\
 ![Création du token](../images/proxmox_token.png "Création du token")
 
 Lors de la création, Proxmox affiche une seule fois le secret du token. Copiez-le immédiatement pour le saisir dans Jeedom.\
-Dans le plugin, renseignez le nom de l'utilisateur propriétaire dans "Utilisateur", son royaume dans "Royaume", l'identifiant du token dans "Token ID" et le secret affiché par Proxmox dans "Secret".
+Dans le plugin, renseignez le nom de l'utilisateur propriétaire, son royaume, l'identifiant du token dans "Token ID" et le secret affiché par Proxmox dans "Secret".
 
 > **Attention**
 >
@@ -93,11 +93,11 @@ Consultez la documentation Proxmox sur les [tokens API](https://pve.proxmox.com/
 
 Si vous choisissez l'authentification par mot de passe, créez un compte Proxmox pour Jeedom dans "Permissions" > "Users". Il est recommandé d'utiliser un compte dédié avec un mot de passe réservé à cet usage.
 
-Lors de la création, sélectionnez le realm "Proxmox VE authentication server" pour définir le mot de passe dans Proxmox:
+Lors de la création, sélectionnez le royaume "Proxmox VE authentication server" pour définir le mot de passe dans Proxmox:
 
 ![Création de l'utilisateur](../images/proxmox_user.png "Création de l'utilisateur")
 
-Conservez le nom d'utilisateur, son realm et le mot de passe pour les saisir dans la configuration du plugin. N'activez pas la double authentification (2FA) pour ce compte: elle n'est pas prise en charge par le mode d'authentification par mot de passe du plugin.
+Conservez le nom d'utilisateur, son royaume et le mot de passe pour les saisir dans la configuration du plugin. N'activez pas la double authentification (2FA) pour ce compte: elle n'est pas prise en charge par le mode d'authentification par mot de passe du plugin.
 
 Dans le menu principal "Permissions", cliquez sur "Add" puis "User permission" pour attribuer un rôle (voir la documentation de Proxmox pour plus de détails):
 

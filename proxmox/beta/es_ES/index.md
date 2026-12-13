@@ -77,7 +77,7 @@ Ejemplo:\
 ![Creación del token](../images/proxmox_token.png "Création du token")
 
 Al crearlo, Proxmox muestra una sola vez el secreto del token. Cópialo inmediatamente para introducirlo en Jeedom.\
-En el complemento, introduce el nombre del usuario propietario en «Usuario», su reino en «Reino», el identificador del token en «ID del token» y el secreto que muestra Proxmox en «Secreto».
+En el complemento, introduce el nombre del usuario propietario, su reino, el identificador del token en «Token ID» y el secreto que muestra Proxmox en «Secret».
 
 > **Atención**
 >
@@ -93,11 +93,11 @@ Consulta la documentación de Proxmox sobre los [tokens de la API](https://pve.p
 
 Si eliges la autenticación mediante contraseña, crea una cuenta de Proxmox para Jeedom en «Permisos» > «Usuarios». Se recomienda utilizar una cuenta específica con una contraseña reservada para este fin.
 
-Al crearla, selecciona el ámbito «Proxmox VE authentication server» para configurar la contraseña en Proxmox:
+Al crear la cuenta, selecciona el dominio «Proxmox VE authentication server» para configurar la contraseña en Proxmox:
 
 ![Creación de usuario](../images/proxmox_user.png "Création de l'utilisateur")
 
-Anota el nombre de usuario, el reino y la contraseña para introducirlos en la configuración del complemento. No actives la autenticación de dos factores (2FA) para esta cuenta: el modo de autenticación mediante contraseña del complemento no la admite.
+Anota el nombre de usuario, el dominio y la contraseña para introducirlos en la configuración del complemento. No actives la autenticación de dos factores (2FA) para esta cuenta: el modo de autenticación mediante contraseña del complemento no la admite.
 
 En el menú principal «Permisos», haz clic en «Añadir» y, a continuación, en «Permisos de usuario» para asignar un rol (consulta la documentación de Proxmox para obtener más detalles):
 

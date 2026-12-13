@@ -7,7 +7,11 @@ pluginId: proxmox
 
 # Changelog
 
-## 2026-12-12
+## 2026-12-14
+
+- Ajout d’une reconnexion automatique à Proxmox en cas d’expiration de session (erreur 401)
+
+## 2026-12-13
 
 - Ajout d'une commande sur les noeuds pour prendre un snapshot des VM et conteneurs actifs
 - Ajout de log lors de l’activation ou de la désactivation automatique d’un équipement

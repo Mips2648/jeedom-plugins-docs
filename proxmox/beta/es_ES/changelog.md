@@ -7,9 +7,16 @@ pluginId: proxmox
 
 # Registro de cambios
 
-## 2026-12-11
+## 2026-12-14
+
+- Incorporación de una reconexión automática a Proxmox en caso de caducidad de la sesión (error 401)
+
+## 2026-12-13
 
 - Se ha añadido un comando en los nodos para realizar una instantánea de las máquinas virtuales y los contenedores activos
+- Incorporación de un registro al activar o desactivar automáticamente un dispositivo
+- Se ha añadido una comprobación de la versión de Proxmox en la página de estado
+- Comprobación y registro de la versión de Proxmox al iniciar el demonio
 
 ## 2026-12-10
 

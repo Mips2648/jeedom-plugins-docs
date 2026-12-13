@@ -77,7 +77,7 @@ Example:\
 ![Token Creation](../images/proxmox_token.png "Création du token")
 
 When you create it, Proxmox displays the token secret only once. Copy it immediately so you can enter it in Jeedom.\
-In the plugin, enter the owner's username in "User," their realm in "Realm," the token ID in "Token ID," and the secret displayed by Proxmox in "Secret."
+In the plugin, enter the owner's username, their realm, the token ID in "Token ID," and the secret displayed by Proxmox in "Secret."
 
 > **Attention**
 >
@@ -97,7 +97,7 @@ When creating the account, select the "Proxmox VE authentication server" realm t
 
 ![User Creation](../images/proxmox_user.png "Création de l'utilisateur")
 
-Save the username, realm, and password to enter them in the plugin's configuration. Do not enable two-factor authentication (2FA) for this account: it is not supported by the plugin's password-based authentication mode.
+Make a note of the username, realm, and password so you can enter them in the plugin's settings. Do not enable two-factor authentication (2FA) for this account: it is not supported by the plugin's password-based authentication mode.
 
 In the "Permissions" main menu, click "Add" and then "User permission" to assign a role (see the Proxmox documentation for more details):
 

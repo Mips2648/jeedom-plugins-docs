@@ -7,9 +7,9 @@ pluginId: fail2ban
 
 # Change log
 
-## 2026-10-18
+## 2026-12-14
 
-- Minor corrections
+- Add an automatic description for the cron job
 
 ## 2026-09-24
 

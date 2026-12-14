@@ -7,12 +7,9 @@ pluginId: proxmox
 
 # Change log
 
-## 2026-12-14
+## 2026-12-15
 
 - Added automatic reconnection to Proxmox when the session expires (error 401)
-
-## 2026-12-13
-
 - Added a command to the nodes to take a snapshot of active VMs and containers
 - Add a log entry when a device is automatically turned on or off
 - Added a Proxmox version check to the health page

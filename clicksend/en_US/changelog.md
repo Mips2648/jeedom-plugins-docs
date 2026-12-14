@@ -7,7 +7,7 @@ pluginId: clicksend
 
 # Change log
 
-## 2026-10-18
+## 2026-12-15
 
 - Minor corrections
 - Debian 12 required

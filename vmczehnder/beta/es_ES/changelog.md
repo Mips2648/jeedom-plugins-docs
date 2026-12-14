@@ -7,7 +7,7 @@ pluginId: vmczehnder
 
 # Registro de cambios
 
-## 2026-10-21
+## 2026-12-14
 
 - Correcciones menores
 - Se requiere Debian 12

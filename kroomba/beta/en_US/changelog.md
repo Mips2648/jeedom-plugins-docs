@@ -7,9 +7,11 @@ pluginId: kroomba
 
 # Change log
 
-## 2026-11-16
+## 2026-12-15
 
 - Dependency update
+- Debian 12 & PHP 8.2+ required
+- Jeedom v4.6 required
 
 ## 2026-08-02
 

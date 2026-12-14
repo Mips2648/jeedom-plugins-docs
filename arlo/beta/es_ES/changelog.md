@@ -7,7 +7,7 @@ pluginId: arlo
 
 # Registro de cambios
 
-## 2026-12-12
+## 2026-12-15
 
 - Corrección: los nombres de los comandos de modo se sobrescribían con cada sincronización
 - Faltan traducciones de los modos

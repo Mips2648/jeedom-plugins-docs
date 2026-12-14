@@ -24,8 +24,8 @@ Incluye un widget de escritorio.
 
 | Componente | Versión                     |
 |-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.5                      |
+| Debian    | Bookworm (12) y Trixie (13)   |
+| Jeedom    | >= 4.6                      |
 
 # Instalación
 

@@ -7,11 +7,10 @@ pluginId: SmartMeterP1
 
 # Change log
 
-## 2026-10-17
+## 2026-12-15
 
 - Minor corrections
 - Dependency update
-- Debian 12 required
 
 ## 2026-06-12
 

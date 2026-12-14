@@ -7,6 +7,14 @@ pluginId: proxmox
 
 # Changelog
 
+## 2026-12-15
+
+- Ajout d’une reconnexion automatique à Proxmox en cas d’expiration de session (erreur 401)
+- Ajout d'une commande sur les noeuds pour prendre un snapshot des VM et conteneurs actifs
+- Ajout de log lors de l’activation ou de la désactivation automatique d’un équipement
+- Ajout d’une vérification de la version de Proxmox sur la page santé
+- Vérification et log de la version de Proxmox au démarrage du démon
+
 ## 2026-12-10
 
 - Ajout de règles de rétention des snapshots par âge et nombre, applicables manuellement, après création ou chaque jour

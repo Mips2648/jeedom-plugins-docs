@@ -7,7 +7,7 @@ pluginId: kroomba
 
 # Changelog
 
-## 2026-11-16
+## 2026-12-14
 
 - Mise à jour de dépendances
 

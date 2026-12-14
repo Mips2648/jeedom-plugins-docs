@@ -10,6 +10,8 @@ pluginId: kroomba
 ## 2026-12-15
 
 - Mise à jour de dépendances
+- Debian 12 & PHP 8.2+ requis
+- Jeedom v4.6 requis
 
 ## 2026-08-02
 

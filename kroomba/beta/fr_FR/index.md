@@ -24,8 +24,8 @@ Il comporte un Widget desktop.
 
 | Composant | Version                     |
 |-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.5                      |
+| Debian    | Bookworm(12) & Trixie(13)   |
+| Jeedom    | >= 4.6                      |
 
 # Installation
 

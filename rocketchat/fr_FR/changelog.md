@@ -7,6 +7,11 @@ pluginId: rocketchat
 
 # Changelog
 
+## 2026-12-15
+
+- Mise à jour de dépendances
+- Rocket.Chat v8.5 requis
+
 ## 2026-10-18
 
 - Corrections mineures

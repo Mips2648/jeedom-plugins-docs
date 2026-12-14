@@ -7,7 +7,7 @@ pluginId: influxdb
 
 # Changelog
 
-## 2026-12-11
+## 2026-12-15
 
 - Ajout d'une description automatique du cron
 - Jeedom v4.5 requis

@@ -7,7 +7,7 @@ pluginId: arlo
 
 # Changelog
 
-## 2026-12-12
+## 2026-12-15
 
 - Correction: le nom des commandes modes étaient écrasés à chaque synchronisation
 - Traductions des modes manquantes

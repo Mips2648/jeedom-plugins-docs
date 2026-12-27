@@ -7,6 +7,12 @@ pluginId: MQTTDiscovery
 
 # Change log
 
+## 2026-12-28
+
+- Updating the daemon core to v3 (jeedomdaemon v3)
+  - Communication between Jeedom and the daemon now uses a Unix socket instead of a TCP socket; therefore, the "Internal port" option has been removed from the plugin's configuration
+  - Security: The API key, as well as the MQTT username and password, are no longer visible in the daemon's command line
+
 ## 2026-11-30
 
 - Improving code consistency and security for PHP 8

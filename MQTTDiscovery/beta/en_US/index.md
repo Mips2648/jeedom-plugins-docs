@@ -126,7 +126,6 @@ If an unknown device is added (see **Device Management** for instructions), only
 Finally, you can configure the following settings (optional):
 
 - *Cycle* defines the frequency, in seconds, at which information is sent to Jeedom: a numeric value between `0.1` and `10`
-- *Internal port* defines the port on which the daemon listens. Do not change this value without first asking on [community]({{site.forum}}/tag/plugin-{{page.pluginId}}).
 
 > **Important**
 >

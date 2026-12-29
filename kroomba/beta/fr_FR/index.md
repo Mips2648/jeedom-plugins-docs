@@ -43,7 +43,6 @@ Ensuite, il faudra éventuellement le configurer (voir documentation du plugin *
 Dans la page de configuration du plugin, vous pouvez modifier les options suivantes:
 
 - Le topic de base sous lequel le plugin va publier les informations. Par défaut le plugin publiera sous le topic *iRobot*; vous n'avez pas besoin de le modifier si cela vous convient
-- Le port d'écoute du démon du plugin. Ne modifiez cette valeur que si vous comprenez le fonctionnement et uniquement si vous avez un conflit avec un autre plugin.
 
 Si les dépendances ont bien été installées et que le plugin *MQTT Manager* est démarré et fonctionnel, vous pouvez lancer le démon.
 

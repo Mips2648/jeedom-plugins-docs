@@ -7,6 +7,10 @@ pluginId: vaillantmultimatic
 
 # Registro de cambios
 
+## 2026-12-29
+
+- El demonio ahora se comunica a través de un socket Unix (ya no hay que configurar ningún puerto) y ya no recibe ningún dato confidencial en la línea de comandos
+
 ## 2026-12-11
 
 - Se ha corregido la gestión de la renovación de la autenticación de myVaillant, que podía provocar un error en el demonio hasta que se reiniciara.

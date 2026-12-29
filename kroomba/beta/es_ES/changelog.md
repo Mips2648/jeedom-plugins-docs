@@ -7,11 +7,12 @@ pluginId: kroomba
 
 # Registro de cambios
 
-## 2026-12-15
+## 2026-12-29
 
 - Actualización de dependencias
 - Se requiere Debian 12 y PHP 8.2 o superior
 - Se requiere Jeedom v4.6
+- El demonio ahora se comunica a través de un socket Unix (ya no hay que configurar ningún puerto) y ya no recibe ningún dato confidencial en la línea de comandos
 
 ## 2026-08-02
 

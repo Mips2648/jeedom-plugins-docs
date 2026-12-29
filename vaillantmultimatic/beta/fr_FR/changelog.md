@@ -7,6 +7,10 @@ pluginId: vaillantmultimatic
 
 # Changelog
 
+## 2026-12-29
+
+- Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
+
 ## 2026-12-11
 
 - Correction de la gestion du renouvellement de l'authentification myVaillant qui pouvait mettre le démon en erreur jusqu'à son redémarrage

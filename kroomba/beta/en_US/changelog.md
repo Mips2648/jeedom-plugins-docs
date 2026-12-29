@@ -7,11 +7,12 @@ pluginId: kroomba
 
 # Change log
 
-## 2026-12-15
+## 2026-12-29
 
 - Dependency update
 - Debian 12 & PHP 8.2+ required
 - Jeedom v4.6 required
+- The daemon now communicates via a Unix socket (no more ports to configure) and no longer accepts any secrets via the command line
 
 ## 2026-08-02
 

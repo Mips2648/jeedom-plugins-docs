@@ -7,6 +7,10 @@ pluginId: vaillantmultimatic
 
 # Change log
 
+## 2026-12-29
+
+- The daemon now communicates via a Unix socket (no more ports to configure) and no longer accepts any secrets via the command line
+
 ## 2026-12-11
 
 - Fixed an issue with myVaillant authentication renewal handling that could cause the daemon to malfunction until it was restarted

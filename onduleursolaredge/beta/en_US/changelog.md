@@ -7,6 +7,11 @@ pluginId: onduleursolaredge
 
 # Change log
 
+## 2026-12-31
+
+- Composer dependency update
+- The plugin's configuration page is now restricted to administrators
+
 ## 2026-12-11
 
 - Display and copy the OAuth redirect URL in the configuration, with HTTPS external access validation

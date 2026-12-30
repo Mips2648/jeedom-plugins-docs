@@ -7,6 +7,11 @@ pluginId: onduleursolaredge
 
 # Registro de cambios
 
+## 2026-12-31
+
+- Actualización de dependencias de Composer
+- La página de configuración del complemento ahora está reservada a los administradores
+
 ## 2026-12-11
 
 - Visualización y copia de la URL de redirección de OAuth en la configuración, con validación del acceso externo HTTPS

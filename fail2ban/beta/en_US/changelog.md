@@ -7,9 +7,10 @@ pluginId: fail2ban
 
 # Change log
 
-## 2026-12-14
+## 2026-12-31
 
 - Add an automatic description for the cron job
+- The plugin's configuration page is now restricted to administrators
 
 ## 2026-09-24
 

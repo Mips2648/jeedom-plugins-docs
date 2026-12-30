@@ -12,6 +12,7 @@ pluginId: arlo
 - Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
 - Suppression du widget spécifique pour la version mobile, le widget standard de Jeedom est maintenant utilisé
 - Nouveau widget pour les caméras, les sonnettes (audio et vidéo), les lampes et les emplacements
+- Nouvelle présentation de la bibliothèque, de la visionneuse et du direct
 
 ## 2026-12-15
 

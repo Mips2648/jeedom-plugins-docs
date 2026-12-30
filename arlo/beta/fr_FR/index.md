@@ -321,11 +321,9 @@ Son widget est le même que celui des caméras, avec en plus un interrupteur pou
 # Visualisation du flux vidéo des caméras - live streaming
 
 En cliquant sur l'image du widget, vous pouvez lancer le flux de la caméra.
-La vidéo s'ouvrira dans une nouvelle fenêtre et il est évidement possible de passer en plein écran:
+La vidéo s'ouvrira dans une nouvelle fenêtre et il est évidement possible de passer en plein écran.
 
-![Flux](../images/streaming.png "Flux")
-
-C'est un flux vidéo en continu, la caméra et le flux se couperont à la fermeture de la fenêtre.
+C'est un flux vidéo en continu, la caméra et le flux se couperont à la fermeture de la fenêtre. Le flux s'arrête aussi automatiquement après 5 minutes: un bouton permet alors de le relancer.
 
 # La bibliothèque
 
@@ -333,8 +331,11 @@ Lorsqu'un enregistrement vidéo local est effectué ou lorsqu'une capture est pr
 
 ![Bibliothèque](../images/media_library.png "Bibliothèque")
 
-Dans cet écran présentant un aperçu des captures et vidéos prises, vous pouvez supprimer directement et définitivement les fichiers si vous le souhaitez, sinon le plugin s'en chargera automatiquement suivant les règles définies dans la configuration.
-Vous pouvez également cliquer sur les captures pour les visualiser dans une fenêtre plus grande ou sur les vidéos pour lancer la lecture.
+Les captures et les vidéos sont regroupées par jour, de la plus récente à la plus ancienne. Les boutons en haut permettent de n'afficher que les captures ou que les vidéos, et l'espace utilisé est indiqué à droite.
+
+Cliquez sur une capture ou une vidéo pour l'ouvrir en grand, puis utilisez les flèches (à l'écran ou au clavier) pour passer à la suivante ou à la précédente.
+
+En passant la souris sur un élément, vous pouvez le télécharger ou le supprimer définitivement (la suppression est réservée aux administrateurs). Sinon, le plugin s'en chargera automatiquement suivant les règles définies dans la configuration.
 
 # Intégration avec Jeedom Connect
 

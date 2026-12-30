@@ -152,6 +152,12 @@ Chacun de ces équipements disposent une commande action par mode défini: activ
 Certains utilisateurs, à priori ceux ayant créés leur compte à partir de fin 2023, auront un équipement supplémentaire de type "emplacement" que vous avez également configuré dans votre app Arlo.
 Comme pour les équipements ci-dessus, une commande action par mode existant sera disponible. Si vous êtes dans ce cas, il ne sert à rien de modifier les modes sur les équipements, seul le mode de cet équipement "emplacement" est pris en compte et c'est donc celui-ci qui doit être utilisé.
 
+Le widget de l'équipement "emplacement" affiche le mode actif et depuis quand il l'est, puis un bouton par mode, avec les mêmes couleurs que dans l'app Arlo:
+
+![Emplacement](../images/widget_location.png "Emplacement")
+
+Si un mode personnalisé est activé depuis l'app Arlo, son nom est affiché avec une icône bleue mais aucun bouton n'est coloré.
+
 ## Sirène
 
 Les équipements disposant d'une sirène intégrée (Hub, Essential, Pro, Ultra...) disposent des commandes suivantes permettant le contrôle de celle-ci:
@@ -194,19 +200,33 @@ Les commandes suivantes sont disponibles sur tous les modèles:
 - **Démarrer enregistrement cloud**: permet de démarrer l'enregistrement dans le cloud Arlo
 - **Arrêter enregistrement cloud**: permet de stopper l'enregistrement dans le cloud Arlo
 
-Le widget possède quelques spécificités. En haut de gauche à droite vous verrez:
+### Le widget des caméras
 
-- la force du signal avec la station de base
-- le niveau de la batterie
-- l'indicateur de son, 3 états possible: détection désactivée, surveillance active, son détecté.
-- l'indicateur de mouvement, à nouveau 3 états possible: détection désactivée, surveillance active, mouvement détecté.
-- un bouton pour ouvrir la bibliothèque dans laquelle vous pourrez visualiser les captures et les enregistrements sauvegardés localement.
+Le widget affiche en grand la dernière image prise par la caméra. Cliquez dessus pour visionner le flux de la caméra quasi en temps réel (quelques secondes de décalage).
 
-Ensuite est affichée la dernière image prise par la caméra, en cliquant sur celle-ci vous pourrez visionner le flux de la caméra quasi en temps réel (quelques secondes de décalages)
+Sur l'image vous verrez:
 
-Et en dessous un bouton pour prendre une capture instantanée et démarrer l'enregistrement (local).
+- en haut à gauche, l'activité actuelle de la caméra
+- en haut à droite, l'indicateur de son et l'indicateur de mouvement, avec 3 états possibles: détection désactivée (icône estompée), surveillance active, son ou mouvement détecté (en rouge)
+- en bas à gauche, la date et l'heure de l'image, ainsi qu'une indication lorsqu'un enregistrement local est en cours
+- en bas à droite, un bouton pour ouvrir la bibliothèque dans laquelle vous pourrez visualiser les captures et les enregistrements sauvegardés localement
+
+En dessous de l'image se trouvent:
+
+- le bouton **Capture** pour prendre une capture instantanée
+- le bouton **Enregistrer** pour démarrer un enregistrement local avec la durée par défaut de la caméra; la flèche à côté permet de choisir une autre durée, de 30 secondes à 10 minutes. Pendant l'enregistrement, ce bouton permet de l'arrêter
+- un interrupteur pour la lampe, la sirène et la caméra elle-même, selon le modèle. Une confirmation est demandée avant de déclencher la sirène
+- l'état de la connexion, la force du signal et le niveau de la batterie
 
 ![Caméra](../images/widget_camera.png "Caméra")
+
+Si la caméra est éteinte ou hors ligne, l'image est assombrie et l'état est affiché par-dessus.
+
+> **Tip**
+>
+> Sauf l'état de la connexion, seules les commandes visibles sont affichées: pour retirer un élément du widget, il suffit de masquer la commande correspondante dans la configuration de l'équipement. Un interrupteur n'est affiché que si ses deux commandes (On et Off) sont visibles.
+
+La hauteur du widget s'adapte automatiquement à son contenu. Sur la version mobile de Jeedom, c'est le widget standard qui est utilisé.
 
 ## Arlo Baby
 
@@ -234,6 +254,8 @@ Voici un aperçu des commandes disponibles:
 - **Volume**: permet de connaître et changer le volume de la berceuse (en %)
 - **Minuterie berceuse**: commandes info et action pour définir la minuterie ainsi que connaître la durée restante (à la minute) avant l'extinction automatique de la berceuse
 
+Sur le widget, la veilleuse et la musique ont chacune leur section: cliquez sur le titre pour la déplier ou la replier. Votre choix est mémorisé dans le navigateur. Les informations des capteurs (température, humidité...) ne sont affichées que si vous rendez les commandes correspondantes visibles.
+
 ## Arlo Go
 
 Sur la Arlo GO, les commandes suivantes sont également disponibles:
@@ -255,6 +277,14 @@ L'équipement "light" dispose des commandes suivantes:
 - **Batterie**: niveau de batterie en %
 - **Chargement**: indique si l'équipement est en cours de chargement
 
+Le widget affiche si la lampe est allumée ou éteinte et depuis quand, l'indicateur de mouvement, un interrupteur pour la lampe, l'état de la connexion et le niveau de la batterie:
+
+![Lampe](../images/widget_light.png "Lampe")
+
+> **Tip**
+>
+> Par défaut, la commande **Batterie** de la lampe est masquée: rendez-la visible pour afficher le niveau sur le widget.
+
 ## Arlo Doorbell et Video Doorbell
 
 La sonnette dispose des commandes suivantes:
@@ -267,6 +297,10 @@ La sonnette dispose des commandes suivantes:
 - **Mode silencieux**: Indique si le mode silencieux est activé
 - **Mode silencieux On**: Permet d'activer le mode silencieux
 - **Mode silencieux Off**: Permet de désactiver le mode silencieux
+
+Le widget de la sonnette audio indique si quelqu'un sonne (la cloche devient rouge et s'anime) et depuis quand, l'indicateur de mouvement, un interrupteur pour le mode silencieux, l'état de la connexion, la force du signal et le niveau de la batterie:
+
+![Sonnette](../images/widget_doorbell.png "Sonnette")
 
 ### Arlo Video Doorbell
 
@@ -282,9 +316,11 @@ En plus des commandes ci-dessus, la Video Doorbell dispose de quelques commandes
 - **Démarrer enregistrement cloud**: permet de démarrer l'enregistrement dans le cloud Arlo
 - **Arrêter enregistrement cloud**: permet de stopper l'enregistrement dans le cloud Arlo
 
+Son widget est le même que celui des caméras, avec en plus un interrupteur pour le mode silencieux et un bandeau rouge lorsque quelqu'un sonne à la porte.
+
 # Visualisation du flux vidéo des caméras - live streaming
 
-En cliquant sur la vignette de sur le widget, vous pouvez lancer le flux de la caméra.
+En cliquant sur l'image du widget, vous pouvez lancer le flux de la caméra.
 La vidéo s'ouvrira dans une nouvelle fenêtre et il est évidement possible de passer en plein écran:
 
 ![Flux](../images/streaming.png "Flux")

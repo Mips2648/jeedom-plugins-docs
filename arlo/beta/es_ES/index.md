@@ -321,11 +321,9 @@ Su widget es igual que el de las cámaras, pero además cuenta con un interrupto
 # Visualización de la señal de vídeo de las cámaras: retransmisión en directo
 
 Al hacer clic en la imagen del widget, puedes iniciar la transmisión de la cámara.
-El vídeo se abrirá en una nueva ventana y, por supuesto, es posible verlo a pantalla completa:
+El vídeo se abrirá en una nueva ventana y, por supuesto, es posible verlo a pantalla completa.
 
-![Flux](../images/streaming.png "Flux")
-
-Se trata de una transmisión de vídeo en directo; la cámara y la transmisión se interrumpirán al cerrar la ventana.
+Se trata de una transmisión de vídeo en directo; la cámara y la transmisión se apagarán al cerrar la ventana. La transmisión también se detiene automáticamente tras 5 minutos: en ese momento, hay un botón que permite reanudarla.
 
 # La biblioteca
 
@@ -333,8 +331,11 @@ Cuando se realiza una grabación de vídeo local o cuando el complemento captura
 
 ![Biblioteca](../images/media_library.png "Bibliothèque")
 
-En esta pantalla, que muestra un resumen de las capturas y los vídeos grabados, puedes eliminar los archivos de forma directa y definitiva si lo deseas; de lo contrario, el complemento se encargará de ello automáticamente según las reglas definidas en la configuración.
-También puedes hacer clic en las capturas de pantalla para verlas en una ventana más grande o en los vídeos para iniciar la reproducción.
+Las capturas y los vídeos se agrupan por día, de más reciente a más antiguo. Los botones de la parte superior permiten mostrar solo las capturas o solo los vídeos, y a la derecha se indica el espacio utilizado.
+
+Haz clic en una captura de pantalla o en un vídeo para abrirlo a pantalla completa y, a continuación, utiliza las flechas (en la pantalla o en el teclado) para pasar a la siguiente o a la anterior.
+
+Al pasar el ratón por encima de un elemento, puedes descargarlo o eliminarlo definitivamente (la eliminación está reservada a los administradores). De lo contrario, el complemento se encargará de ello automáticamente según las reglas definidas en la configuración.
 
 # Integración con Jeedom Connect
 

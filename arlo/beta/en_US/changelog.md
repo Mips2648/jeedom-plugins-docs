@@ -7,12 +7,13 @@ pluginId: arlo
 
 # Change log
 
-## 2026-12-30
+## 2026-12-31
 
 - The daemon now communicates via a Unix socket (no more ports to configure) and no longer accepts any secrets via the command line
 - Removal of the widget specific to the mobile version; the standard Jeedom widget is now used
 - New widget for cameras, doorbells (audio and video), lights, and locations
 - New layout for the library, viewer, and live feed
+- The plugin's configuration page is now restricted to administrators
 
 ## 2026-12-15
 

@@ -7,6 +7,10 @@ pluginId: arlo
 
 # Changelog
 
+## 2026-12-30
+
+- Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
+
 ## 2026-12-15
 
 - Correction: le nom des commandes modes étaient écrasés à chaque synchronisation

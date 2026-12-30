@@ -321,11 +321,9 @@ Its widget is the same as the one for the cameras, with the addition of a toggle
 # Viewing video feeds from cameras - live streaming
 
 By clicking on the widget image, you can start the camera feed.
-The video will open in a new window, and you can, of course, switch to full screen:
+The video will open in a new window, and you can, of course, switch to full screen.
 
-![Feed](../images/streaming.png "Flux")
-
-This is a live video stream; the camera and the stream will stop when the window is closed.
+This is a live video stream; the camera and the stream will stop when the window is closed. The stream also stops automatically after 5 minutes; a button allows you to restart it.
 
 # The Library
 
@@ -333,8 +331,11 @@ When a local video recording is made, or when a screenshot is taken by the plugi
 
 ![Library](../images/media_library.png "Bibliothèque")
 
-On this screen, which displays an overview of the screenshots and videos captured, you can delete files directly and permanently if you wish; otherwise, the plugin will handle this automatically according to the rules defined in the settings.
-You can also click on the screenshots to view them in a larger window or on the videos to start playback.
+Screenshots and videos are grouped by day, from newest to oldest. The buttons at the top let you display only screenshots or only videos, and the amount of space used is shown on the right.
+
+Click on a screenshot or video to open it in full screen, then use the arrows (on the screen or on your keyboard) to move to the next or previous one.
+
+By hovering your mouse over an item, you can download it or permanently delete it (deletion is restricted to administrators). Otherwise, the plugin will handle it automatically according to the rules defined in the configuration.
 
 # Integration with Jeedom Connect
 

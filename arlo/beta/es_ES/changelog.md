@@ -12,6 +12,7 @@ pluginId: arlo
 - El demonio ahora se comunica a través de un socket Unix (ya no hay que configurar ningún puerto) y ya no recibe ningún dato confidencial en la línea de comandos
 - Se ha eliminado el widget específico para la versión móvil; ahora se utiliza el widget estándar de Jeedom.
 - Nuevo widget para cámaras, timbres (de audio y vídeo), lámparas y ubicaciones
+- Nuevo diseño de la biblioteca, el visor y la sección «En directo»
 
 ## 2026-12-15
 

@@ -11,6 +11,7 @@ pluginId: gardena
 
 - La page de configuration du plugin est désormais réservée aux administrateurs
 - Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
+- Mise à jour de dépendances
 
 ## 2026-12-15
 

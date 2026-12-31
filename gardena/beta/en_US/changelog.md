@@ -11,6 +11,7 @@ pluginId: gardena
 
 - The plugin's configuration page is now restricted to administrators
 - The daemon now communicates via a Unix socket (no more ports to configure) and no longer accepts any secrets via the command line
+- Dependency update
 
 ## 2026-12-15
 

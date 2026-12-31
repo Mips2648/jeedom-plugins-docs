@@ -7,6 +7,11 @@ pluginId: gardena
 
 # Change log
 
+## 2026-12-31
+
+- The plugin's configuration page is now restricted to administrators
+- The daemon now communicates via a Unix socket (no more ports to configure) and no longer accepts any secrets via the command line
+
 ## 2026-12-15
 
 - Minor corrections

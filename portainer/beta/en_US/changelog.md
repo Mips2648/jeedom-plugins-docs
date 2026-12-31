@@ -7,6 +7,10 @@ pluginId: portainer
 
 # Change log
 
+## 2026-12-31
+
+- The plugin's configuration page is now restricted to administrators
+
 ## 2026-12-10
 
 - Jeedom v4.5 required

@@ -7,6 +7,10 @@ pluginId: portainer
 
 # Registro de cambios
 
+## 2026-12-31
+
+- La página de configuración del complemento ahora está reservada a los administradores
+
 ## 2026-12-10
 
 - Se requiere Jeedom v4.5

@@ -28,7 +28,6 @@ Before you begin, make sure you have installed and configured the *MQTT Manager 
 On the plugin's configuration page, you can change the following options:
 
 - The main topic under which the plugin will publish information (see device configuration). By default, the plugin will publish under the *modbus2mqtt* topic; you do not need to change this if it suits your needs
-- The listening port for the plugin daemon. Do not change this value unless you understand how it works and only if you are experiencing a conflict with another plugin.
 
 # Device setup
 

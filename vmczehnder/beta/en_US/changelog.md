@@ -7,12 +7,13 @@ pluginId: vmczehnder
 
 # Change log
 
-## 2026-12-14
+## 2026-12-31
 
 - Minor corrections
 - Debian 12 required
 - Debian 13 supported
 - Dependency update
+- The plugin's configuration page is now restricted to administrators
 
 ## 2026-06-12
 

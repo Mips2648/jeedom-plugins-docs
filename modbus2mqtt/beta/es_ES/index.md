@@ -28,7 +28,6 @@ Antes de empezar, asegúrate de haber instalado y configurado el complemento *MQ
 En la página de configuración del complemento, puedes modificar las siguientes opciones:
 
 - El tema principal en el que el complemento publicará la información (véase la configuración de los dispositivos). Por defecto, el complemento publicará en el tema *modbus2mqtt*; no es necesario que lo modifiques si te parece bien.
-- El puerto de escucha del demonio del complemento. No modifiques este valor a menos que comprendas cómo funciona y solo si tienes un conflicto con otro complemento.
 
 # Configuración de los dispositivos
 

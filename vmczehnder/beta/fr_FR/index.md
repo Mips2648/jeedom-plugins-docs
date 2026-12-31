@@ -25,7 +25,7 @@ Les modèles suivant devraient être compatibles mais ils n'ont pas tous été t
 
 ## Pré-requis
 
-Vous aurez besoin d'un Raspberry pi (pas besoin d'un modèle puissant, un pi zéro w suffit, ou un vieux modèle si vous en avez un qui traîne) ou de tout autre système tournant sous Debian Buster minimum (pas testé avec d'autres distributions).
+Vous aurez besoin d'un Raspberry pi ou de tout autre système tournant sous Debian ([voir les versions supportées](#versions-supportées)).
 Si votre Jeedom est proche de la VMC, vous pouvez l'utiliser mais je conseille de séparer les 2 rôles.
 La suite de la documentation suppose que vous avez un pi, différent de Jeedom.
 

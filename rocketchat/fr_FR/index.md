@@ -13,10 +13,11 @@ L'avantage de cette solution est de pouvoir être hébergée chez vous (un docke
 
 # Versions supportées
 
-| Composant | Version                     |
-|-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.5                      |
+| Composant      | Version                     |
+|----------------|-----------------------------|
+| Debian         | Bullseye(11) & Bookworm(12) |
+| Jeedom         | >= 4.5                      |
+| Rocket.Chat    | >= 8.5                      |
 
 # Installation
 

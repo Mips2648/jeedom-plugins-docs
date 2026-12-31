@@ -7,12 +7,13 @@ pluginId: vmczehnder
 
 # Registro de cambios
 
-## 2026-10-21
+## 2026-12-31
 
 - Correcciones menores
 - Se requiere Debian 12
 - Compatible con Debian 13
 - Actualización de dependencias
+- La página de configuración del complemento ahora está reservada a los administradores
 
 ## 2026-06-12
 

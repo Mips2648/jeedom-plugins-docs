@@ -7,15 +7,20 @@ pluginId: proxmox
 
 # Registro de cambios
 
-## 2026-12-03
+## 2026-12-15
+
+- Incorporación de una reconexión automática a Proxmox en caso de caducidad de la sesión (error 401)
+- Se ha añadido un comando en los nodos para realizar una instantánea de las máquinas virtuales y los contenedores activos
+- Incorporación de un registro al activar o desactivar automáticamente un dispositivo
+- Se ha añadido una comprobación de la versión de Proxmox en la página de estado
+- Comprobación y registro de la versión de Proxmox al iniciar el demonio
+
+## 2026-12-10
 
 - Incorporación de reglas de retención de instantáneas por antigüedad y número, aplicables manualmente, tras su creación o cada día
 - Configuración de la retención de instantáneas a nivel del complemento, con la posibilidad de anularla por dispositivo
 - Ordenar cronológicamente la lista de instantáneas y excluir la entrada `current`
 - Se ha añadido el número de instantáneas y un comando para eliminar la instantánea más antigua en las máquinas virtuales y los contenedores
-
-## 2026-12-01
-
 - Posibilidad de configurar las etiquetas de recursos de Proxmox que se van a incluir; si se configura, solo se crearán en Jeedom los dispositivos correspondientes
 - Se ha añadido la autenticación mediante token de API; [Ver documentación]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}})
 - Incorporación del nombre de host y del tipo de sistema operativo en la página de configuración de una máquina virtual

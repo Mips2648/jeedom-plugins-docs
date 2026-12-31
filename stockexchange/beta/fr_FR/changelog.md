@@ -7,7 +7,7 @@ pluginId: stockexchange
 
 # Changelog
 
-# 2026-11-29
+# 2026-12-11
 
 - Ajout d'une description automatique du cron
 - Ajout et clarification de log

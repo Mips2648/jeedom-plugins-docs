@@ -7,7 +7,7 @@ pluginId: gotify
 
 # Changelog
 
-## 2026-10-17
+## 2026-12-15
 
 - Debian 12 requis
 - Debian 13 supporté

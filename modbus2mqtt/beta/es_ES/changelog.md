@@ -7,7 +7,12 @@ pluginId: modbus2mqtt
 
 # Registro de cambios
 
-## 2026-11-16
+## 2026-12-31
+
+- La página de configuración del complemento ahora está reservada a los administradores
+- El demonio ahora se comunica a través de un socket Unix (ya no hay que configurar ningún puerto) y ya no recibe ningún dato confidencial en la línea de comandos
+
+## 2026-12-10
 
 - Correcciones menores
 - Se requiere Jeedom v4.5

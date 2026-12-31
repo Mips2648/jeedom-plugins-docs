@@ -7,6 +7,11 @@ pluginId: notificationqueue
 
 # Change log
 
+## 2026-12-11
+
+- Updating the configuration pages
+- Dependency update
+
 ## 2026-06-12
 
 - Implementation of a new deployment workflow for documentation

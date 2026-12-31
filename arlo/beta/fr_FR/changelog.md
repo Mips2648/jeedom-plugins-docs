@@ -7,10 +7,19 @@ pluginId: arlo
 
 # Changelog
 
-## 2026-12-01
+## 2026-12-31
+
+- Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
+- Suppression du widget spécifique pour la version mobile, le widget standard de Jeedom est maintenant utilisé
+- Nouveau widget pour les caméras, les sonnettes (audio et vidéo), les lampes et les emplacements
+- Nouvelle présentation de la bibliothèque, de la visionneuse et du direct
+- La page de configuration du plugin est désormais réservée aux administrateurs
+
+## 2026-12-15
 
 - Correction: le nom des commandes modes étaient écrasés à chaque synchronisation
 - Traductions des modes manquantes
+- Mise à jour de dépendances.
 
 ## 2026-10-11
 

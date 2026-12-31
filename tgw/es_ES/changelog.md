@@ -7,6 +7,16 @@ pluginId: tgw
 
 # Registro de cambios
 
+## 2026-12-11
+
+- Se ha añadido el parámetro *Lista negra de Bluetooth* para ignorar dispositivos por dirección MAC
+- Se ha añadido un comando para reiniciar el adaptador Bluetooth configurado y reiniciar TheengsGateway
+- Se ha añadido el parámetro opcional: *publish_all*, que permite publicar todos los anuncios (por defecto) o solo los anuncios descodificados; véase <https://gateway.theengs.io/use/use.html#details-options>
+- Corrección de los tipos de parámetros en el archivo de configuración
+- La instalación de antenas en **Debian Bullseye (11) ya no es compatible**
+- Se requiere Debian 12 y PHP 8.2 o superior
+- Actualización de dependencias
+
 ## 2026-06-12
 
 - Implantación de un nuevo flujo de trabajo para la documentación

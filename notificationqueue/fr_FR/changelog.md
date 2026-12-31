@@ -7,6 +7,11 @@ pluginId: notificationqueue
 
 # Changelog
 
+## 2026-12-11
+
+- Mise à jour des pages de configuration
+- Mise à jour de dépendances
+
 ## 2026-06-12
 
 - Mise en place d'un nouveau flux de déploiement pour la documentation

@@ -126,7 +126,6 @@ Si se añade un dispositivo desconocido (consulta **Gestión de dispositivos** p
 Por último, puedes configurar los siguientes datos (opcionales):
 
 - *Ciclo* define la frecuencia, en segundos, con la que se envía la información a Jeedom: un valor numérico entre `0,1` y `10`.
-- *Puerto interno* define el puerto en el que escucha el demonio. No modifiques este valor sin antes consultar en [community]({{site.forum}}/tag/plugin-{{page.pluginId}}).
 
 > **Importante**
 >

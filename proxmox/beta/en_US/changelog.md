@@ -7,15 +7,20 @@ pluginId: proxmox
 
 # Change log
 
-## 2026-12-03
+## 2026-12-15
+
+- Added automatic reconnection to Proxmox when the session expires (error 401)
+- Added a command to the nodes to take a snapshot of active VMs and containers
+- Add a log entry when a device is automatically turned on or off
+- Added a Proxmox version check to the health page
+- Proxmox version check and logging upon daemon startup
+
+## 2026-12-10
 
 - Add rules for retaining snapshots based on age and number, which can be applied manually, after creation, or daily
 - Configuration of snapshot retention at the plugin level, with the option to override it on a per-device basis
 - Sort the list of snapshots chronologically and exclude the `current` entry
 - Added the number of snapshots and a command to delete the oldest snapshot on VMs and containers
-
-## 2026-12-01
-
 - Option to configure Proxmox resource tags to include; if configured, only the corresponding devices will be created in Jeedom
 - Added API token authentication; [See documentation]({{site.baseurl}}/{{page.pluginId}}/{{page.lang}})
 - Adding the hostname and OS type to a VM's configuration page

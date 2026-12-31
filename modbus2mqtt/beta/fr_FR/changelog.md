@@ -7,7 +7,12 @@ pluginId: modbus2mqtt
 
 # Changelog
 
-## 2026-11-16
+## 2026-12-31
+
+- La page de configuration du plugin est désormais réservée aux administrateurs
+- Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
+
+## 2026-12-10
 
 - Corrections mineures
 - Jeedom v4.5 requis

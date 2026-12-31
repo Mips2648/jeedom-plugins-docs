@@ -152,6 +152,12 @@ Cada uno de estos dispositivos dispone de un control de acción por modo definid
 Algunos usuarios, en principio aquellos que hayan creado su cuenta a partir de finales de 2023, dispondrán de un dispositivo adicional de tipo «ubicación» que también habrás configurado en tu aplicación Arlo.
 Al igual que con los equipos mencionados anteriormente, habrá disponible un comando de acción por modo existente. Si este es tu caso, no sirve de nada modificar los modos en los equipos, ya que solo se tiene en cuenta el modo de este equipo «ubicación» y, por lo tanto, es este el que debe utilizarse.
 
+El widget del equipo «ubicación» muestra el modo activo y desde cuándo lo está, y a continuación un botón por modo, con los mismos colores que en la aplicación de Arlo:
+
+![Ubicación](../images/widget_location.png "Emplacement")
+
+Si se activa un modo personalizado desde la aplicación de Arlo, su nombre aparece con un icono azul, pero ningún botón está resaltado en color.
+
 ## Sirena
 
 Los dispositivos que cuentan con una sirena integrada (Hub, Essential, Pro, Ultra...) disponen de los siguientes controles que permiten gestionarla:
@@ -194,19 +200,33 @@ Los siguientes comandos están disponibles en todos los modelos:
 - **Iniciar grabación en la nube**: permite iniciar la grabación en la nube de Arlo
 - **Detener la grabación en la nube**: permite detener la grabación en la nube de Arlo
 
-El widget tiene algunas características específicas. En la parte superior, de izquierda a derecha, verás:
+### El widget de las cámaras
 
-- la intensidad de la señal con la estación base
-- el nivel de la batería
-- El indicador de sonido, con tres estados posibles: detección desactivada, vigilancia activa, sonido detectado.
-- El sensor de movimiento, de nuevo con tres estados posibles: detección desactivada, vigilancia activa, movimiento detectado.
-- un botón para abrir la biblioteca, en la que podrás ver las capturas y las grabaciones guardadas localmente.
+El widget muestra en grande la última imagen captada por la cámara. Haz clic en ella para ver la transmisión de la cámara casi en tiempo real (con unos segundos de retraso).
 
-A continuación se muestra la última imagen captada por la cámara; al hacer clic en ella, podrás ver la transmisión de la cámara casi en tiempo real (con unos segundos de retraso).
+En la imagen verás:
 
-Y debajo, un botón para hacer una captura instantánea e iniciar la grabación (local).
+- en la esquina superior izquierda, la actividad actual de la cámara
+- En la parte superior derecha, el indicador de sonido y el indicador de movimiento, con tres estados posibles: detección desactivada (icono atenuado), vigilancia activa, sonido o movimiento detectado (en rojo)
+- en la esquina inferior izquierda, la fecha y la hora de la imagen, así como una indicación de si se está realizando una grabación local
+- en la parte inferior derecha, un botón para abrir la biblioteca, donde podrás ver las capturas y las grabaciones guardadas localmente
+
+Debajo de la imagen se encuentran:
+
+- el botón **Captura** para hacer una captura instantánea
+- el botón **Grabar** para iniciar una grabación local con la duración predeterminada de la cámara; la flecha situada junto a él permite seleccionar otra duración, desde 30 segundos hasta 10 minutos. Durante la grabación, este botón permite detenerla
+- un interruptor para la luz, la sirena y la propia cámara, según el modelo. Se solicita una confirmación antes de activar la sirena
+- el estado de la conexión, la intensidad de la señal y el nivel de la batería
 
 ![Cámara](../images/widget_camera.png "Caméra")
+
+Si la cámara está apagada o desconectada, la imagen aparece oscurecida y el estado se muestra superpuesto.
+
+> **Consejo**
+>
+> Salvo el estado de la conexión, solo se muestran los controles visibles: para eliminar un elemento del widget, basta con ocultar el control correspondiente en la configuración del dispositivo. Un interruptor solo se muestra si sus dos controles (On y Off) están visibles.
+
+La altura del widget se adapta automáticamente a su contenido. En la versión móvil de Jeedom se utiliza el widget estándar.
 
 ## Arlo Baby
 
@@ -234,6 +254,8 @@ A continuación se ofrece una descripción general de los comandos disponibles:
 - **Volumen**: permite consultar y modificar el volumen de la nana (en %)
 - **Temporizador de la nana**: comandos de información y acción para configurar el temporizador, así como para conocer el tiempo restante (en minutos) antes de que la nana se apague automáticamente
 
+En el widget, la luz nocturna y la música tienen cada una su propia sección: haz clic en el título para desplegarla o plegarla. Tu elección queda guardada en el navegador. La información de los sensores (temperatura, humedad...) solo se muestra si haces visibles los controles correspondientes.
+
 ## Arlo Go
 
 En la Arlo GO también están disponibles los siguientes controles:
@@ -255,6 +277,14 @@ El equipo «light» dispone de los siguientes mandos:
 - **Batería**: nivel de batería en %
 - **Cargando**: indica si el equipo se está cargando
 
+El widget muestra si la lámpara está encendida o apagada y desde cuándo, el indicador de movimiento, un interruptor para la lámpara, el estado de la conexión y el nivel de la batería:
+
+![Lámpara](../images/widget_light.png "Lampe")
+
+> **Consejo**
+>
+> Por defecto, el control **Batería** de la lámpara está oculto: hazlo visible para que se muestre el nivel en el widget.
+
 ## Arlo Doorbell y Video Doorbell
 
 El timbre dispone de los siguientes controles:
@@ -267,6 +297,10 @@ El timbre dispone de los siguientes controles:
 - **Modo silencioso**: Indica si el modo silencioso está activado
 - **Modo silencioso activado**: Permite activar el modo silencioso
 - **Modo silencioso desactivado**: Permite desactivar el modo silencioso
+
+El widget del timbre de audio indica si alguien está llamando a la puerta (la campana se vuelve roja y se anima) y desde cuándo, el indicador de movimiento, un interruptor para el modo silencioso, el estado de la conexión, la intensidad de la señal y el nivel de la batería:
+
+![Timbre](../images/widget_doorbell.png "Sonnette")
 
 ### Timbre con cámara Arlo
 
@@ -282,14 +316,14 @@ Además de los controles mencionados anteriormente, el Video Doorbell cuenta con
 - **Iniciar grabación en la nube**: permite iniciar la grabación en la nube de Arlo
 - **Detener la grabación en la nube**: permite detener la grabación en la nube de Arlo
 
+Su widget es igual que el de las cámaras, pero además cuenta con un interruptor para el modo silencioso y una barra roja que se ilumina cuando alguien llama al timbre.
+
 # Visualización de la señal de vídeo de las cámaras: retransmisión en directo
 
-Al hacer clic en la miniatura del widget, puedes iniciar la transmisión de la cámara.
-El vídeo se abrirá en una nueva ventana y, por supuesto, es posible verlo a pantalla completa:
+Al hacer clic en la imagen del widget, puedes iniciar la transmisión de la cámara.
+El vídeo se abrirá en una nueva ventana y, por supuesto, es posible verlo a pantalla completa.
 
-![Flux](../images/streaming.png "Flux")
-
-Se trata de una transmisión de vídeo en directo; la cámara y la transmisión se interrumpirán al cerrar la ventana.
+Se trata de una transmisión de vídeo en directo; la cámara y la transmisión se apagarán al cerrar la ventana. La transmisión también se detiene automáticamente tras 5 minutos: en ese momento, hay un botón que permite reanudarla.
 
 # La biblioteca
 
@@ -297,8 +331,11 @@ Cuando se realiza una grabación de vídeo local o cuando el complemento captura
 
 ![Biblioteca](../images/media_library.png "Bibliothèque")
 
-En esta pantalla, que muestra un resumen de las capturas y los vídeos grabados, puedes eliminar los archivos de forma directa y definitiva si lo deseas; de lo contrario, el complemento se encargará de ello automáticamente según las reglas definidas en la configuración.
-También puedes hacer clic en las capturas de pantalla para verlas en una ventana más grande o en los vídeos para iniciar la reproducción.
+Las capturas y los vídeos se agrupan por día, de más reciente a más antiguo. Los botones de la parte superior permiten mostrar solo las capturas o solo los vídeos, y a la derecha se indica el espacio utilizado.
+
+Haz clic en una captura de pantalla o en un vídeo para abrirlo a pantalla completa y, a continuación, utiliza las flechas (en la pantalla o en el teclado) para pasar a la siguiente o a la anterior.
+
+Al pasar el ratón por encima de un elemento, puedes descargarlo o eliminarlo definitivamente (la eliminación está reservada a los administradores). De lo contrario, el complemento se encargará de ello automáticamente según las reglas definidas en la configuración.
 
 # Integración con Jeedom Connect
 

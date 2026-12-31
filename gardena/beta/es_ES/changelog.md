@@ -7,7 +7,13 @@ pluginId: gardena
 
 # Registro de cambios
 
-## 2026-10-08
+## 2026-12-31
+
+- La página de configuración del complemento ahora está reservada a los administradores
+- El demonio ahora se comunica a través de un socket Unix (ya no hay que configurar ningún puerto) y ya no recibe ningún dato confidencial en la línea de comandos
+- Actualización de dependencias
+
+## 2026-12-15
 
 - Correcciones menores
 - Se requiere Debian 12

@@ -12,10 +12,11 @@ Il est possible d'accéder aux données des appareils, de les monitorer et d'eff
 
 # Versions supportées
 
-| Composant | Version                     |
-|-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.4                      |
+| Composant | Version                   |
+|-----------|---------------------------|
+| Debian    | Bookworm(12) & Trixie(13) |
+| Jeedom    | >= 4.5                    |
+| PHP       | >= 8.2                    |
 
 # Installation
 

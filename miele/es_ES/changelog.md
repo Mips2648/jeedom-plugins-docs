@@ -7,6 +7,11 @@ pluginId: miele
 
 # Registro de cambios
 
+## 2026-12-10
+
+- Se requiere Jeedom v4.5
+- Actualización de dependencias
+
 ## 2026-06-12
 
 - Implantación de un nuevo flujo de trabajo para la documentación

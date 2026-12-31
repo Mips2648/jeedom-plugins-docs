@@ -152,6 +152,12 @@ Each of these devices has a command button for each defined mode—on, off, and 
 Some users—specifically those who created their accounts starting in late 2023—will have an additional "location" device of the type you have also configured in your Arlo app.
 As with the devices listed above, a command based on the current mode will be available. If this applies to you, there is no need to change the modes on the devices; only the mode of this "location" device is taken into account, so that is the one you should use.
 
+The "location" device widget displays the active mode and how long it has been active, followed by one button per mode, using the same colors as in the Arlo app:
+
+![Location](../images/widget_location.png "Emplacement")
+
+If a custom mode is enabled in the Arlo app, its name appears with a blue icon, but none of the buttons are colored.
+
 ## Alarm
 
 Devices with a built-in siren (Hub, Essential, Pro, Ultra, etc.) have the following commands for operating it:
@@ -194,19 +200,33 @@ The following commands are available on all models:
 - **Start Cloud Recording**: Starts recording to the Arlo cloud
 - **Stop cloud recording**: allows you to stop recording to the Arlo cloud
 
-The widget has a few unique features. From top to bottom and left to right, you'll see:
+### The Camera Widget
 
-- Signal strength with the base station
-- battery level
-- Sound indicator, 3 possible states: detection disabled, monitoring active, sound detected.
-- The motion sensor has three possible states: detection disabled, monitoring active, motion detected.
-- A button to open the library where you can view screenshots and recordings saved locally.
+The widget displays a large version of the most recent image captured by the camera. Click on it to view the camera feed in near real time (with a delay of a few seconds).
 
-Next, the most recent image captured by the camera is displayed; by clicking on it, you can view the camera feed in near real time (with a delay of a few seconds).
+In the image, you'll see:
 
-And below that, a button to take a snapshot and start recording (locally).
+- top left: the camera's current activity
+- In the upper right corner, the sound indicator and the motion indicator, with three possible states: detection disabled (icon dimmed), active monitoring, sound or motion detected (in red)
+- in the lower left corner, the date and time of the image, as well as an indicator showing when a local recording is in progress
+- In the lower right corner, there is a button to open the library where you can view screenshots and recordings saved locally
+
+Below the image are:
+
+- the **Capture** button to take a screenshot
+- The **Record** button starts a local recording with the camera's default duration; the arrow next to it lets you choose a different duration, ranging from 30 seconds to 10 minutes. During recording, this button stops it
+- A switch for the light, the siren, and the camera itself, depending on the model. Confirmation is required before the siren is activated
+- connection status, signal strength, and battery level
 
 ![Camera](../images/widget_camera.png "Caméra")
+
+If the camera is turned off or offline, the image is dimmed and the status is displayed over it.
+
+> **Tip**
+>
+> Except for the connection status, only visible commands are displayed: to remove an item from the widget, simply hide the corresponding command in the device settings. A switch is displayed only if both of its commands (On and Off) are visible.
+
+The widget's height automatically adjusts to fit its content. On the mobile version of Jeedom, the standard widget is used.
 
 ## Arlo Baby
 
@@ -234,6 +254,8 @@ Here is an overview of the available commands:
 - **Volume**: lets you check and adjust the volume of the lullaby (in %)
 - **Lullaby Timer**: Info and action commands to set the timer and check the remaining time (in minutes) before the lullaby automatically turns off
 
+On the widget, the nightlight and music each have their own section: click on the title to expand or collapse it. Your selection is saved in the browser. Sensor data (temperature, humidity, etc.) is displayed only if you make the corresponding commands visible.
+
 ## Arlo Go
 
 The following commands are also available on the Arlo GO:
@@ -255,6 +277,14 @@ The "light" device includes the following commands:
 - **Battery**: battery level in %
 - **Charging**: indicates whether the device is currently charging
 
+The widget displays whether the light is on or off and how long it has been that way, the motion sensor, a switch for the light, the connection status, and the battery level:
+
+![Lamp](../images/widget_light.png "Lampe")
+
+> **Tip**
+>
+> By default, the lamp's **Battery** command is hidden: make it visible to display the battery level on the widget.
+
 ## Arlo Doorbell and Video Doorbell
 
 The doorbell has the following commands:
@@ -267,6 +297,10 @@ The doorbell has the following commands:
 - **Silent Mode**: Indicates whether silent mode is enabled
 - **Silent Mode On**: Enables silent mode
 - **Silent Mode Off**: Turns off silent mode
+
+The audio doorbell widget shows whether someone is ringing the doorbell (the bell turns red and animates) and how long it has been ringing, as well as the motion indicator, a mute mode switch, connection status, signal strength, and battery level:
+
+![Doorbell](../images/widget_doorbell.png "Sonnette")
 
 ### Arlo Video Doorbell
 
@@ -282,14 +316,14 @@ In addition to the commands listed above, the Video Doorbell has a few commands 
 - **Start Cloud Recording**: Starts recording to the Arlo cloud
 - **Stop cloud recording**: allows you to stop recording to the Arlo cloud
 
+Its widget is the same as the one for the cameras, with the addition of a toggle for silent mode and a red banner that appears when someone rings the doorbell.
+
 # Viewing video feeds from cameras - live streaming
 
-By clicking on the thumbnail on the widget, you can start the camera feed.
-The video will open in a new window, and you can, of course, switch to full screen:
+By clicking on the widget image, you can start the camera feed.
+The video will open in a new window, and you can, of course, switch to full screen.
 
-![Feed](../images/streaming.png "Flux")
-
-This is a live video stream; the camera and the stream will stop when the window is closed.
+This is a live video stream; the camera and the stream will stop when the window is closed. The stream also stops automatically after 5 minutes; a button allows you to restart it.
 
 # The Library
 
@@ -297,8 +331,11 @@ When a local video recording is made, or when a screenshot is taken by the plugi
 
 ![Library](../images/media_library.png "Bibliothèque")
 
-On this screen, which displays an overview of the screenshots and videos captured, you can delete files directly and permanently if you wish; otherwise, the plugin will handle this automatically according to the rules defined in the settings.
-You can also click on the screenshots to view them in a larger window or on the videos to start playback.
+Screenshots and videos are grouped by day, from newest to oldest. The buttons at the top let you display only screenshots or only videos, and the amount of space used is shown on the right.
+
+Click on a screenshot or video to open it in full screen, then use the arrows (on the screen or on your keyboard) to move to the next or previous one.
+
+By hovering your mouse over an item, you can download it or permanently delete it (deletion is restricted to administrators). Otherwise, the plugin will handle it automatically according to the rules defined in the configuration.
 
 # Integration with Jeedom Connect
 

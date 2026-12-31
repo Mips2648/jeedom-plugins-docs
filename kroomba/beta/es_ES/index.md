@@ -24,8 +24,8 @@ Incluye un widget de escritorio.
 
 | Componente | Versión                     |
 |-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.5                      |
+| Debian    | Bookworm (12) y Trixie (13)   |
+| Jeedom    | >= 4.6                      |
 
 # Instalación
 
@@ -43,7 +43,6 @@ A continuación, puede que sea necesario configurarlo (consulta la documentació
 En la página de configuración del complemento, puedes modificar las siguientes opciones:
 
 - El tema principal en el que el complemento publicará la información. Por defecto, el complemento publicará en el tema *iRobot*; no es necesario que lo modifiques si te parece bien.
-- El puerto de escucha del demonio del complemento. No modifiques este valor a menos que comprendas cómo funciona y solo si tienes un conflicto con otro complemento.
 
 Si las dependencias se han instalado correctamente y el complemento *MQTT Manager* está iniciado y en funcionamiento, puedes iniciar el demonio.
 

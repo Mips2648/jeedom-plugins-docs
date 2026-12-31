@@ -7,10 +7,19 @@ pluginId: arlo
 
 # Registro de cambios
 
-## 2026-12-01
+## 2026-12-31
+
+- El demonio ahora se comunica a través de un socket Unix (ya no hay que configurar ningún puerto) y ya no recibe ningún dato confidencial en la línea de comandos
+- Se ha eliminado el widget específico para la versión móvil; ahora se utiliza el widget estándar de Jeedom.
+- Nuevo widget para cámaras, timbres (de audio y vídeo), lámparas y ubicaciones
+- Nuevo diseño de la biblioteca, el visor y la sección «En directo»
+- La página de configuración del complemento ahora está reservada a los administradores
+
+## 2026-12-15
 
 - Corrección: los nombres de los comandos de modo se sobrescribían con cada sincronización
 - Faltan traducciones de los modos
+- Actualización de dependencias.
 
 ## 2026-10-11
 

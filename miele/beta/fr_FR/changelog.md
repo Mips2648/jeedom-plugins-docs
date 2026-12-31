@@ -7,7 +7,13 @@ pluginId: miele
 
 # Changelog
 
-## 2026-10-09
+## 2026-12-31
+
+- La page de configuration du plugin est désormais réservée aux administrateurs
+- Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
+- Debian 12 & PHP 8.2+ requis
+
+## 2026-12-10
 
 - Jeedom v4.5 requis
 - Mise à jour de dépendances

@@ -77,7 +77,7 @@ Exemple:\
 ![Création du token](../images/proxmox_token.png "Création du token")
 
 Lors de la création, Proxmox affiche une seule fois le secret du token. Copiez-le immédiatement pour le saisir dans Jeedom.\
-Dans le plugin, renseignez le nom de l'utilisateur propriétaire dans "Utilisateur", son royaume dans "Royaume", l'identifiant du token dans "Token ID" et le secret affiché par Proxmox dans "Secret".
+Dans le plugin, renseignez le nom de l'utilisateur propriétaire, son royaume, l'identifiant du token dans "Token ID" et le secret affiché par Proxmox dans "Secret".
 
 > **Attention**
 >
@@ -93,11 +93,11 @@ Consultez la documentation Proxmox sur les [tokens API](https://pve.proxmox.com/
 
 Si vous choisissez l'authentification par mot de passe, créez un compte Proxmox pour Jeedom dans "Permissions" > "Users". Il est recommandé d'utiliser un compte dédié avec un mot de passe réservé à cet usage.
 
-Lors de la création, sélectionnez le realm "Proxmox VE authentication server" pour définir le mot de passe dans Proxmox:
+Lors de la création, sélectionnez le royaume "Proxmox VE authentication server" pour définir le mot de passe dans Proxmox:
 
 ![Création de l'utilisateur](../images/proxmox_user.png "Création de l'utilisateur")
 
-Conservez le nom d'utilisateur, son realm et le mot de passe pour les saisir dans la configuration du plugin. N'activez pas la double authentification (2FA) pour ce compte: elle n'est pas prise en charge par le mode d'authentification par mot de passe du plugin.
+Conservez le nom d'utilisateur, son royaume et le mot de passe pour les saisir dans la configuration du plugin. N'activez pas la double authentification (2FA) pour ce compte: elle n'est pas prise en charge par le mode d'authentification par mot de passe du plugin.
 
 Dans le menu principal "Permissions", cliquez sur "Add" puis "User permission" pour attribuer un rôle (voir la documentation de Proxmox pour plus de détails):
 
@@ -138,7 +138,11 @@ Le panel est très complet, il offre une vue globale de toute les ressources pro
 
 Dès que la configuration du plugin sera terminée, le démon devrait démarrer et essaiera de se connecter à Proxmox selon le délai configuré afin de synchroniser les informations.
 
-Tous les équipements auxquels le plugin a accès seront automatiquement créés dans Jeedom et activé, il n'est pas possible de créer un équipement manuellement. Le nom des équipements n'est pas modifiable sous Jeedom, il correspondra toujours au nom sous Proxmox. Un équipement ne sera jamais supprimé automatiquement mais il sera désactivé.
+Les équipements correspondant aux ressources auxquelles le plugin a accès sont automatiquement créés dans Jeedom et activés, sous réserve des filtres de tags configurés. Il n'est pas possible de créer un équipement manuellement. Le nom des équipements n'est pas modifiable sous Jeedom : il correspond au nom sous Proxmox.
+
+La case **Activer** d'un équipement est en lecture seule : son état est géré par le plugin lors de la synchronisation. Un équipement est activé lorsque sa ressource figure dans la liste récupérée depuis Proxmox et désactivé lorsqu'elle n'y figure plus. Il n'est jamais supprimé automatiquement et sera réactivé si sa ressource réapparaît. Cet état est indépendant du statut de la ressource : une VM ou un container arrêté reste activé dans Jeedom tant que sa ressource est présente.
+
+Les tags à inclure ou à exclure filtrent uniquement la création de nouveaux équipements. Modifier ces tags ne désactive pas les équipements déjà créés.
 
 Il est possible de faire une synchronisation manuelle via le bouton dans la page des équipements.
 
@@ -155,6 +159,7 @@ Les commandes actions suivantes sont également disponibles:
 - **Arrêter le noeud**: Arrête toutes les VMS et le noeud
 - **Démarrer tout**: Démarre toutes les machines et les containers qui ont l'option "Démarrage automatique" activée
 - **Arrêter tout**: Arrête toutes les machines virtuelles et les containers
+- **Snapshot VM et CT actifs** : lance un snapshot de chaque équipement VM et conteneur du noeud dont le statut est en cours d'exécution. La rétention après création s'applique si elle est activée.
 
 ## Les machines virtuelles & containers
 

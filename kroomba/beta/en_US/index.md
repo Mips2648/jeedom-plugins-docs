@@ -24,8 +24,8 @@ It includes a desktop widget.
 
 | Component | Version                     |
 |-----------|-----------------------------|
-| Debian    | Bullseye(11) & Bookworm(12) |
-| Jeedom    | >= 4.5                      |
+| Debian    | Bookworm (12) & Trixie (13)   |
+| Jeedom    | >= 4.6 |
 
 # Installation
 
@@ -43,7 +43,6 @@ Next, you may need to configure it (see the *MQTT Manager* plugin documentation;
 On the plugin's configuration page, you can change the following options:
 
 - The main topic under which the plugin will post information. By default, the plugin will post under the *iRobot* topic; you don't need to change this if it works for you
-- The listening port for the plugin daemon. Do not change this value unless you understand how it works and only if you are experiencing a conflict with another plugin.
 
 If the dependencies have been successfully installed and the *MQTT Manager* plugin is up and running, you can start the daemon.
 

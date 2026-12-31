@@ -46,14 +46,6 @@ pluginId: vmczehnder
 - Compatibilité du service distant avec Debian 12
 - Mise à jour de dépendances
 
-## 2024-04-10
-
-- Mise à jour de dépendances
-
-## 2024-02-27
-
-- Mise à jour de dépendances
-
 ## 2023-10-03
 
 - Correction d'un problème potentiel lors de l'installation des dépendances
@@ -84,47 +76,39 @@ pluginId: vmczehnder
 
 ## 2020-06-18
 
-- bugfix sur l'installation du démon
-
-## 2020-06-15
-
+- Correction d'un bug sur l'installation du démon
 - Refonte des pages de configuration en vue de futures mise à jours pour permettre la modification des configurations de la VMC
-
-## 2020-05-12
-
-- Déplacement de la documentation
 
 ## 2020-01-29
 
-- Add compatibility with Jeedom mobile App: it's now possible to control fan speed via the app
 - Amélioration de la connexion avec le démon distant
-- fix error message on connection error
+- Correction du message d'erreur en cas d'erreur de connexion
 
 ## 2019-08-03
 
-- Updates to prepare support of Jeedom V4 and PHP 7.3
-- Use plugin daemon instead generic to avoid side impact on/with others plugins
+- Mises à jour en préparation du support de Jeedom v4 et PHP 7.3
+- Utilisation d'un démon propre au plugin au lieu du démon générique afin d'éviter les effets de bord avec d'autres plugins
 
 ## 2019-03-19
 
-- add configured delay (visible in config tab of your VMC)
-- add usage counters (available as info commands and visible in config tab of your VMC)
-- add action to reset filters counter (in config tab of your VMC)
-- add filterError command (binary) to indicate that filters need to be cleaned or replaced
-- adapt device screen layout to match 3.3
+- Ajout du délai configuré (visible dans l'onglet de configuration de votre VMC)
+- Ajout de compteurs d'utilisation (disponibles sous forme de commandes info et visibles dans l'onglet de configuration de votre VMC)
+- Ajout d'une action pour réinitialiser le compteur des filtres (dans l'onglet de configuration de votre VMC)
+- Ajout de la commande filterError (binaire) indiquant que les filtres doivent être nettoyés ou remplacés
+- Adaptation de la mise en page de l'écran de l'équipement pour correspondre à Jeedom v3.3
 
 ## 2019-03-15
 
-- Add local dependencies management
-- Change sync with VMC every minute instead of 5 minutes
-- Improve daemon management
-- Add get remote logs of daemon (every 5 min.)
-- Add automatic update of remote daemon after plugin update
-- Add socat management on remote pi (to connect CCEase/comfoSense module)
+- Ajout de la gestion des dépendances locales
+- Synchronisation avec la VMC toutes les minutes au lieu de toutes les 5 minutes
+- Amélioration de la gestion du démon
+- Ajout de la récupération des logs du démon distant (toutes les 5 min)
+- Ajout de la mise à jour automatique du démon distant après la mise à jour du plugin
+- Ajout de la gestion de socat sur le Pi distant (pour connecter le module CCEase/comfoSense)
 
 ## 2019-03-02
 
-- Reduce CPU usage of remote daemon
+- Réduction de l'utilisation CPU du démon distant
 
 ## 2019-02-25
 

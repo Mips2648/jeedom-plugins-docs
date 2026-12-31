@@ -10,10 +10,10 @@ pluginId: vmczehnder
 ## 2026-12-31
 
 - Corrections mineures
+- La page de configuration du plugin est désormais réservée aux administrateurs
 - Debian 12 requis
 - Debian 13 supporté
 - Mise à jour de dépendances
-- La page de configuration du plugin est désormais réservée aux administrateurs
 
 ## 2026-06-12
 

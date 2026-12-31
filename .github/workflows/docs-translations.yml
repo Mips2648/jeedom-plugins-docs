@@ -35,7 +35,6 @@ jobs:
               fail2ban,
               gardena,
               gotify,
-              hydrao,
               influxdb,
               kroomba,
               linksys,
@@ -54,6 +53,7 @@ jobs:
               tgw,
               urbanhello,
               vaillantmultimatic,
+              virtualMeter,
               vmczehnder,
               worxLandroidS
             memory_path: ${{ github.workspace }}/.translation_memory

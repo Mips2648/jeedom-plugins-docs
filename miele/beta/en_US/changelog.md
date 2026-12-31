@@ -7,6 +7,12 @@ pluginId: miele
 
 # Change log
 
+## 2026-12-31
+
+- The plugin's configuration page is now restricted to administrators
+- The daemon now communicates via a Unix socket (no more ports to configure) and no longer accepts any secrets via the command line
+- Debian 12 & PHP 8.2+ required
+
 ## 2026-12-10
 
 - Jeedom v4.5 required

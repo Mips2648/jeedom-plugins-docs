@@ -7,6 +7,11 @@ pluginId: tgw
 
 # Changelog
 
+## 2027-01-01
+
+- La page de configuration du plugin est désormais réservée aux administrateurs
+- Sécurisation des retours d'état envoyés à Jeedom par les scripts d'installation et de mise à jour des antennes
+
 ## 2026-12-11
 
 - Ajout du paramètre *Liste noire Bluetooth* pour ignorer des appareils par adresse MAC

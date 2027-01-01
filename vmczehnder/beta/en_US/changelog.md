@@ -23,6 +23,8 @@ pluginId: vmczehnder
 - After an MQTT outage, the service publishes the current values rather than all values from the outage period
 - The configured serial port is no longer lost when saving the device if the adapter is not detected
 - The device page waits for a response from the service before displaying the new values after reloading the configuration or resetting the filter counter
+- The service update now removes files from previous versions from the pi
+- More useful service log: changes (speed, comfort temperature, summer bypass mode, filters, etc.) are logged regardless of their source, along with shutdowns, errors, and a summary every 6 hours. The plugin's *debug* level also applies to the service after clicking **Apply Configuration & Restart**
 - Minor corrections
 - The plugin's configuration page is now restricted to administrators
 - Debian 12 required

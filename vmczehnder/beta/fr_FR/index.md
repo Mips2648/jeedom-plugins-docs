@@ -110,11 +110,11 @@ Dans le bloc *Connexion au pi*, renseignez:
 
 ### Première installation
 
-Après la sauvegarde de l'équipement, la liste déroulante *Port série VMC* du bloc *Ports série du pi* devrait contenir les ports USB détectés sur le pi. Si ce n'est pas le cas:
+Après la sauvegarde de l'équipement, les listes déroulantes du bloc *Ports série du pi* devraient contenir les adaptateurs USB détectés sur le pi, par exemple *Prise USB 1.3 - ttyUSB0 (FT232R USB UART)*. Si ce n'est pas le cas:
 
 - vérifiez les informations de connexion: adresse IP, utilisateur, mot de passe;
 - vérifiez que l'adaptateur USB est correctement branché sur le pi;
-- cliquez sur le bouton d'actualisation à côté de la liste.
+- cliquez sur le bouton **Actualiser la liste des ports**.
 
 Sélectionnez ensuite les ports:
 
@@ -123,7 +123,7 @@ Sélectionnez ensuite les ports:
 
 > **Tip**
 >
-> Choisissez de préférence un port commençant par `/dev/serial/by-path/`: il correspond à la prise USB utilisée et ne change pas tant que l'adaptateur reste branché sur la même prise. Le numéro d'un port `/dev/ttyUSB0` peut par contre changer après un redémarrage du pi ou si l'adaptateur est débranché. C'est indispensable avec deux adaptateurs: `/dev/ttyUSB0` et `/dev/ttyUSB1` peuvent être inversés.
+> Le port enregistré correspond à la prise USB du pi: laissez toujours chaque adaptateur branché sur la même prise. Si vous avez deux adaptateurs et que vous ne savez pas lequel choisir, débranchez celui du boîtier puis cliquez sur **Actualiser la liste des ports**: celui qui reste dans la liste est celui de la VMC.
 
 **Sauvegardez** l'équipement puis, dans le bloc *Service sur le pi*, cliquez sur le bouton **Installer le service**. Cela peut prendre du temps: vous recevrez régulièrement des notifications sur l'avancement.
 
@@ -141,15 +141,11 @@ Une mise à jour du plugin peut contenir une nouvelle version du service install
 
 Si le service est déjà à jour, le même bouton devient **Réinstaller le service**.
 
+Les ports `/dev/ttyUSB...` configurés avec une version précédente du plugin sont remplacés automatiquement par la prise USB correspondante lors de cette mise à jour.
+
 ### Changement de configuration
 
 Si vous changez un des ports série à utiliser, vous devez, après avoir sauvegardé l'équipement, renvoyer la configuration. Pour ce faire, vous pouvez cliquer sur le bouton **Appliquer la configuration & redémarrer**. Ce bouton sert aussi à simplement redémarrer le service.
-
-Si votre équipement utilise encore un port `/dev/ttyUSB...`, il est recommandé de le remplacer:
-
-- cliquez sur le bouton d'actualisation à côté de *Port série VMC* pour recharger la liste;
-- sélectionnez le port `/dev/serial/by-path/...` correspondant à l'adaptateur;
-- **sauvegardez** l'équipement puis cliquez sur **Appliquer la configuration & redémarrer**.
 
 ## Suppression de l'équipement
 

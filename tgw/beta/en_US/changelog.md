@@ -7,6 +7,11 @@ pluginId: tgw
 
 # Change log
 
+## 2027-01-01
+
+- The plugin's configuration page is now restricted to administrators
+- Securing status responses sent to Jeedom by the antenna installation and update scripts
+
 ## 2026-12-11
 
 - Added the *Bluetooth Blacklist* setting to ignore devices by MAC address

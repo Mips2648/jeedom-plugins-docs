@@ -7,7 +7,7 @@ pluginId: vmczehnder
 
 # Descripción
 
-Complemento que permite conectar un sistema de ventilación mecánica controlada (VMC) de la marca Zehnder —también conocido como Storkair, ComfoAir o Wernig— a través del puerto serie (RS232) que utiliza el CCEase/ComfoSense.
+Complemento que permite conectar un sistema de ventilación mecánica controlada (VMC) de la marca Zehnder —también conocida como Storkair, ComfoAir o Wernig— a través del puerto serie (RS232) que utiliza el CCEase/ComfoSense.
 Los siguientes modelos deberían ser compatibles, aunque no todos se han probado:
 
 - ComfoAir 180, 200, SL 330, 350
@@ -25,12 +25,12 @@ Los siguientes modelos deberían ser compatibles, aunque no todos se han probado
 
 ## Requisitos previos
 
-Necesitarás una Raspberry Pi (no hace falta que sea un modelo potente, basta con una Pi Zero W, o un modelo antiguo si tienes alguno por ahí) o cualquier otro sistema que funcione con Debian Buster como mínimo (no se ha probado con otras distribuciones).
+Necesitarás una Raspberry Pi o cualquier otro sistema que funcione con Debian ([ver las versiones compatibles](#versiones-compatibles)).
 Si tu Jeedom está cerca del sistema de ventilación mecánica controlada (VMC), puedes utilizarlo, pero te recomiendo separar ambas funciones.
 El resto de la documentación da por hecho que dispones de una Raspberry Pi, distinta de Jeedom.
 
 Debes instalar tu Raspberry Pi, conectarla a la red con una dirección IP fija y activar SSH.
-Esta Raspberry albergará un demonio que se encargará de la conexión entre el sistema de ventilación mecánica controlada (a través de su interfaz serie, véase más abajo) y el complemento (a través de MQTT). La conexión SSH se utiliza para la instalación y la configuración del demonio remoto.
+Esta Raspberry alojará un demonio que se encargará de la conexión entre el sistema de ventilación mecánica controlada (a través de su interfaz serie, véase más abajo) y el complemento (a través de MQTT). La conexión SSH sirve para instalar y configurar el demonio remoto.
 
 El complemento requiere una instalación operativa del complemento «MQTT Manager (MQTT2)»; si aún no lo tienes instalado en tu sistema, se instalará automáticamente, pero tendrás que completar su configuración (consulta la documentación de *MQTT Manager*).
 
@@ -38,7 +38,7 @@ En este punto, se recomienda actualizar ya tu Raspberry Pi (apt-get update, apt-
 
 > **Importante**
 >
-> Se debe instalar sudo en el equipo conectado a la VMC; el usuario que utilice el complemento debe pertenecer al grupo sudoers y tener permiso para ejecutar un comando sudo sin tener que confirmar su contraseña.
+> Se debe instalar sudo en el equipo conectado al sistema de ventilación mecánica controlada (VMC); el usuario que utilice el complemento debe pertenecer al grupo sudoers y tener permiso para ejecutar un comando sudo sin necesidad de confirmar su contraseña.
 
 ## Conexión del sistema de ventilación mecánica controlada (VMC)
 
@@ -57,9 +57,17 @@ Existen adaptadores DB9-USB; es la opción más sencilla si tu sistema de ventil
 
 ![Adaptador DB9-USB](../images/db9_usb_adaptor.jpg "Adaptateur db9-usb")
 
-Si no dispone del puerto DB9, también existen adaptadores de bornero a DB9 para conectar posteriormente un adaptador DB9-USB; en ese caso, deberá conectar los cables al bornero del sistema de ventilación mecánica controlada (VMC) o al puerto RJ45.
+Si no dispone de un puerto DB9, también existen adaptadores de bornero a DB9 para conectar posteriormente un adaptador DB9-USB; a continuación, deberá conectar los cables al bornero del sistema de ventilación mecánica controlada (VMC) o al puerto RJ45.
 
 ![Adaptador de regleta de bornes_db9](../images/bornier_db9_adaptor.jpg "Adaptateur bornier_db9")
+
+## Conexión de una unidad CCEase o ComfoSense (opcional)
+
+La VMC suele tener un único puerto RS232: si la Pi lo utiliza, la caja de pared ya no se puede conectar a él. En ese caso, puedes conectar la caja a la Pi mediante un segundo adaptador USB-RS232: el demonio se encarga entonces de gestionar la comunicación entre la caja y la VMC, y ambos pueden utilizarse al mismo tiempo con Jeedom.
+
+- Solo los cables de comunicación y la toma de tierra de la caja se conectan al adaptador. La alimentación de 12 V de la caja permanece conectada al sistema de ventilación mecánica controlada (VMC), **nunca al adaptador USB**.
+- El dispositivo solo funciona si el demonio está en ejecución: muestra un error de conexión si el servicio o el Pi están detenidos. Tras reiniciar el servicio, puede tardar unos veinte segundos en volver a conectarse.
+- El demonio ajusta automáticamente la hora del reloj de un CCEase, incluso cuando se cambia al horario de verano o de invierno.
 
 # Instalación del complemento
 
@@ -75,58 +83,92 @@ No es necesario realizar ninguna configuración adicional aquí.
 
 - Accede a la página de configuración de los equipos a través del menú «Plugins», luego «Confort» y «VMC (Zehnder/Storkair)»;
 - Haz clic en «Añadir» y ponle un nombre;
-- Accederás a la página de configuración del dispositivo, donde podrás configurar las opciones habituales en Jeedom (no olvides activar tu nuevo dispositivo).
+- Accederás a la página de configuración del dispositivo. Configura allí las opciones habituales de Jeedom y no olvides **activar** tu nuevo dispositivo.
 
-![Configuración del equipo](../images/eqlogic_config.png "Configuration équipement")
+La pestaña *Equipamiento* contiene a continuación tres bloques, que deben rellenarse en este orden:
 
-## Conectividad entre el complemento y la Raspberry Pi (configuración de SSH)
+1. *Conexión al pi*: datos de conexión SSH;
+2. *Puertos serie del Pi*: los adaptadores a los que están conectados el sistema de ventilación mecánica controlada (VMC) y, en su caso, la caja;
+3. *Servicio en el pi*: el estado y la versión del demonio, así como los botones para instalarlo y configurarlo.
 
-A continuación, debes introducir la dirección IP de la Raspberry que has instalado previamente y que está conectada al sistema de ventilación mecánica controlada (VMC), el puerto SSH (si es diferente del puerto predeterminado), el nombre de usuario (si no es «pi») y su contraseña.
+## Conexión al Pi (configuración de SSH)
+
+En el bloque *Conexión al Pi*, introduce:
+
+- *Dirección IP*: la de la Raspberry que se ha instalado previamente y que está conectada al sistema de ventilación mecánica controlada;
+- *Puerto SSH*: solo si es diferente del puerto predeterminado (22);
+- *Usuario*: solo si es distinto de «pi»;
+- *Contraseña*: la de este usuario.
 
 > **Importante**
 >
 > El usuario configurado debe pertenecer al grupo «sudoers» y tener permiso para ejecutar «sudo» sin tener que volver a introducir la contraseña.
 
-**Guarda** tu equipo y, si la configuración es correcta, puedes pasar al siguiente paso.
+A continuación, **haz una copia de seguridad** de tu equipo antes de pasar al siguiente paso.
 
 ## Instalación y configuración del demonio
 
 ### Primera instalación
 
-En principio, tras guardar la configuración del equipo, el menú desplegable *Puerto serie VMC* debería mostrar la lista de dispositivos USB detectados en la Raspberry Pi. Si no es así:
+Tras guardar la configuración, el menú desplegable *Puerto serie VMC* del bloque *Puertos serie del Pi* debería mostrar los puertos USB detectados en el Pi. Si no es así:
 
-- Comprueba los datos de inicio de sesión: IP, nombre de usuario y contraseña
-- Comprueba que hayas conectado correctamente el adaptador USB al Pi.
+- Comprueba los datos de inicio de sesión: dirección IP, nombre de usuario y contraseña;
+- Comprueba que el adaptador USB esté bien conectado al Pi;
+- Haz clic en el botón de actualización que hay junto a la lista.
 
-Selecciona el puerto correcto y **guarda** el equipo.
+A continuación, selecciona los puertos:
 
-Ahora puedes hacer clic en el botón **Instalar, configurar y reiniciar el servicio**. Esto llevará un poco de tiempo, así que ten paciencia; recibirás notificaciones periódicas sobre el progreso.
+- *Puerto serie del sistema de ventilación mecánica controlada (VMC)*: el puerto del adaptador conectado al sistema de ventilación mecánica controlada (VMC);
+- *Puerto serie de la caja*: el puerto del adaptador conectado a la caja CCEase o ComfoSense. Deja *Ninguno* si no tienes ninguna caja conectada al pi.
+
+> **Consejo**
+>
+> Es preferible elegir un puerto que empiece por `/dev/serial/by-path/`: corresponde al puerto USB utilizado y no cambia mientras el adaptador permanezca conectado al mismo puerto. Sin embargo, el número de un puerto `/dev/ttyUSB0` puede cambiar tras reiniciar la Raspberry Pi o si se desconecta el adaptador. Esto es imprescindible si se utilizan dos adaptadores: `/dev/ttyUSB0` y `/dev/ttyUSB1` pueden intercambiarse.
+
+**Guarda** el equipo y, a continuación, en el bloque *Servicio en el Pi*, haz clic en el botón **Instalar el servicio**. Esto puede tardar un rato: recibirás notificaciones periódicas sobre el progreso.
 
 La instalación incluye:
 
 - copiar los archivos necesarios en la Raspberry Pi (a través de SSH);
 - instalar las dependencias;
-- iniciar el servicio remoto
+- Iniciar el servicio.
 
-Si todo va bien, el demonio/servicio empezará a enviar la información sobre el sistema de ventilación mecánica controlada y el *estado* pasará a *OK*
+Si todo va bien, el servicio empieza a enviar la información del sistema de ventilación mecánica controlada y su *Estado* pasa a *OK*.
+
+### Actualización del servicio
+
+Una actualización del complemento puede incluir una nueva versión del servicio instalado en la Raspberry Pi. En ese caso, el complemento te avisa en el centro de mensajes y en la página de estado, y la página del dispositivo muestra la versión disponible. A continuación, haz clic en **Actualizar el servicio**.
+
+Si el servicio ya está actualizado, ese mismo botón pasa a ser **Reinstalar el servicio**.
 
 ### Cambio de configuración
 
-Si cambia el puerto serie que se va a utilizar, deberá, tras guardar la configuración del equipo, volver a enviarla. Para ello, puede hacer clic en el botón **Configurar el servicio y reiniciar**
+Si cambia uno de los puertos serie que se van a utilizar, deberá, tras guardar la configuración del equipo, volver a aplicar la configuración. Para ello, puede hacer clic en el botón **Aplicar la configuración y reiniciar**. Este botón también sirve para reiniciar simplemente el servicio.
+
+Si tu equipo sigue utilizando un puerto `/dev/ttyUSB...`, se recomienda sustituirlo:
+
+- haz clic en el botón de actualización situado junto a *Puerto serie VMC* para volver a cargar la lista;
+- selecciona el puerto `/dev/serial/by-path/...` correspondiente al adaptador;
+- **Guarda** la configuración y, a continuación, haz clic en **Aplicar la configuración y reiniciar**.
 
 # Configuración del sistema de ventilación mecánica controlada
 
-La acción «Recargar configuración» permite leer la configuración desde el sistema de ventilación mecánica controlada (VMC), que luego se puede consultar en la pestaña *Configuración*.
-Normalmente no es necesario realizar esta acción, ya que la configuración se actualiza automáticamente cada vez que se inicia el servicio.
+La pestaña *Configuración* muestra la información leída desde el sistema de ventilación mecánica controlada (VMC):
 
-La pantalla muestra un resumen de la información del sistema de ventilación mecánica controlada (VMC), los contadores de consumo y la configuración de las velocidades de ventilación.
+- los contadores de consumo, con un botón para poner a cero el contador de los filtros;
+- el caudal de insuflación y extracción de cada velocidad de ventilación;
+- los distintos temporizadores (interruptor del baño, campana extractora, refuerzo, aviso de los filtros).
+
+El modelo y las versiones del sistema de ventilación mecánica controlada (VMC) se muestran en la sección *Información* de la pestaña *Equipamiento*.
+
+Esta información se actualiza automáticamente cada vez que se inicia el servicio. Por lo tanto, normalmente no es necesario utilizar el botón **Recargar la configuración** de la pestaña *Equipos*. Si lo utilizas, los nuevos valores aparecerán al cabo de unos segundos.
 
 # Controles
 
 Todos los pedidos creados se encuentran, como es lógico, en la pestaña *Pedidos*.
-Encontrarás un botón para volver a crear los comandos que faltan en tu equipo. Realizar esta acción no conlleva ningún riesgo, ya que nunca se sustituirá ni se sobrescribirá un comando existente.
+Encontrarás un botón para volver a crear los comandos que faltan en tu equipo. Realizar esta acción no conlleva ningún riesgo, ya que nunca se sustituirá ni se sobrescribirá ningún comando existente.
 
-Además de los controles de información (velocidad actual de la ventilación, temperaturas registradas...) y del control de actualización de dicha información, existen:
+Además de los datos informativos (velocidad actual de ventilación, temperaturas registradas...), que se actualizan automáticamente, existen:
 
 - un comando para cada velocidad de ventilación (0-ausente, 1-lenta, 2-media, 3-rápida) para definir la velocidad de ventilación correspondiente.
 Puedes utilizar estos comandos en tus escenarios para, por ejemplo, reducir la velocidad cuando no haya nadie en casa, durante las vacaciones o por la noche, o aumentarla en caso de que suba la humedad en el baño y/o la cocina (mediante sensores independientes).
@@ -134,15 +176,13 @@ Puedes utilizar estos comandos en tus escenarios para, por ejemplo, reducir la v
 
 El comando *Conectado* indica el estado del demonio remoto.
 
+Si hay un dispositivo CCEase o ComfoSense conectado al pi, el comando *Temperatura del dispositivo* muestra la temperatura ambiente transmitida por el dispositivo. Si es sistemáticamente demasiado alta o demasiado baja, puedes corregirla en la configuración avanzada del comando, utilizando la fórmula de cálculo (por ejemplo, `#value# - 4`).
+
 # Rendimiento
 
 El complemento calcula el rendimiento del sistema de ventilación mecánica controlada (VMC) mediante la fórmula del rendimiento del aire fresco: ηt = (T°C del aire insuflado – T°C del aire fresco) / (T°C del aire extraído – T°C del aire fresco)
 
 El resultado obtenido te da una indicación del grado de suciedad de tus filtros: unos filtros sucios reducirán el rendimiento del sistema de ventilación mecánica controlada.
-
-# Widget
-
-![Ejemplo del widget básico](../images/widget.png "Exemple du widget de base")
 
 # Registro de cambios
 

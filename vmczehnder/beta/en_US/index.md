@@ -7,7 +7,7 @@ pluginId: vmczehnder
 
 # Description
 
-Plugin that allows you to interface a Zehnder-brand mechanical ventilation system—also known as Storkair, ComfoAir, or Wernig—via the serial port (RS232) used by CCEase/ComfoSense.
+Plugin that allows you to interface a Zehnder mechanical ventilation system—also known as Storkair, ComfoAir, or Wernig—via the serial port (RS232) used by CCEase/ComfoSense.
 The following models should be compatible, but not all of them have been tested:
 
 - ComfoAir 180, 200, SL 330, 350
@@ -25,7 +25,7 @@ The following models should be compatible, but not all of them have been tested:
 
 ## Prerequisites
 
-You'll need a Raspberry Pi (you don't need a powerful model—a Pi Zero W will do, or an old model if you have one lying around) or any other system running at least Debian Buster (not tested with other distributions).
+You'll need a Raspberry Pi or any other system running Debian ([see supported versions](#supported-versions)).
 If your Jeedom is located near the mechanical ventilation system, you can use it, but I recommend separating the two functions.
 The rest of this documentation assumes that you have a Raspberry Pi, other than Jeedom.
 
@@ -38,7 +38,7 @@ At this point, it is recommended that you update your Pi (apt-get update, apt-ge
 
 > **Important**
 >
-> sudo must be installed on the machine connected to the VMC; the user account used by the plugin must be in the sudoers group and have the permission to run a sudo command without confirming their password.
+> sudo must be installed on the machine connected to the CMV; the user account used by the plugin must be a member of the sudoers group and have the permission to run a sudo command without being prompted for a password.
 
 ## Connecting the mechanical ventilation system
 
@@ -53,13 +53,21 @@ The plugin will communicate with the VMC via the RS232 interface. On the VMC, th
 ![Serial Interface Diagram](../images/connectorBoard_schema.png "Schéma interface série")
 
 You'll need to connect this interface to the Raspberry Pi.
-DB9-to-USB adapters are available; this is the simplest solution if your mechanical ventilation system has a DB9 port.
+DB9-to-USB adapters are available; this is the simplest solution if your VMC has a DB9 port.
 
 ![DB9-USB adapter](../images/db9_usb_adaptor.jpg "Adaptateur db9-usb")
 
-If the DB9 port isn't available, there are also terminal block-to-DB9 adapters you can use to connect a DB9-to-USB adapter; you can then connect the wires to the terminal block on the ventilation unit or to the RJ45 port.
+If there is no DB9 port, there are also terminal block-to-DB9 adapters available that allow you to connect a DB9-to-USB adapter; you can then connect the wires to the terminal block on the CMV or to the RJ45 port.
 
 ![Terminal Block Adapter_DB9](../images/bornier_db9_adaptor.jpg "Adaptateur bornier_db9")
+
+## Connecting a CCEase or ComfoSense unit (optional)
+
+The mechanical ventilation system often has only one RS232 port: if the Pi is using it, the wall-mounted control box can no longer be connected to it. In this case, you can connect the control box to the Pi using a second USB-to-RS232 adapter: the daemon then relays communication between the control box and the mechanical ventilation system, and both can be used simultaneously with Jeedom.
+
+- Only the communication wires and the enclosure's ground wire connect to the adapter. The enclosure's 12V power supply remains connected to the VMC, **never to the USB adapter**.
+- The device only works if the daemon is running: it displays a connection error if the service or the Pi is stopped. After restarting the service, it may take about 20 seconds to reconnect.
+- The clock on a CCEase is automatically set by the daemon, including during the transition to daylight saving time or standard time.
 
 # Installing the plugin
 
@@ -75,58 +83,92 @@ No additional configuration is required here.
 
 - Go to the device configuration page via the "Plugins" menu, then "Comfort" and "VMC (Zehnder/Storkair)";
 - Click "Add" and enter a name;
-- You'll be taken to the device configuration page, where you can set up the usual options in Jeedom (don't forget to enable your new device).
+- You'll be taken to the device configuration page. Configure the usual Jeedom options there, and don't forget to **enable** your new device.
 
-![Device Setup](../images/eqlogic_config.png "Configuration équipement")
+The *Equipment* tab then contains three sections, to be filled out in the following order:
 
-## Connectivity between the plugin and the Raspberry Pi (SSH configuration)
+1. *Connecting to the pi*: SSH login information;
+2. *Pi serial ports*: the adapters to which the VMC and, if applicable, the enclosure are connected;
+3. *On-the-fly service*: the daemon's status and version, along with buttons to install and configure it.
 
-Next, you must enter the IP address of the Raspberry Pi that was previously installed and connected to the VMC, the SSH port (if different from the default port), the username (if other than "pi"), and the password.
+## Connecting to the Pi (SSH configuration)
+
+In the *Connection to Pi* section, enter:
+
+- *IP address*: the one for the Raspberry Pi that was previously installed and connected to the VMC;
+- *SSH port*: only if it is different from the default port (22);
+- *User*: only if it is not "pi";
+- *Password*: this user's password.
 
 > **Important**
 >
 > The configured user must be in the sudoers group and have the right to use sudo without re-entering the password.
 
-**Back up** your device, and if the configuration is correct, you can move on to the next step.
+Next, **back up** your equipment before moving on to the next step.
 
 ## Installation & Configuration of the Daemon
 
 ### Initial installation
 
-In principle, after saving the device configuration, the *VMC Serial Port* drop-down list should contain a list of USB devices detected on the Raspberry Pi. If this is not the case:
+After saving the configuration, the *VMC Serial Port* drop-down list in the *Pi Serial Ports* block should contain the USB ports detected on the Pi. If this is not the case:
 
-- Check the login information: IP address, username, password
-- Make sure you have properly plugged the USB adapter into the Pi.
+- Check your login information: IP address, username, password;
+- Make sure the USB adapter is properly connected to the Pi;
+- Click the refresh button next to the list.
 
-Select the correct port and **save** the device.
+Next, select the ports:
 
-You can now click the **Install, Configure & Restart Service** button. This will take a little while, so please be patient; you’ll receive regular progress updates.
+- *VMC serial port*: the adapter port connected to the VMC;
+- *Control box serial port*: The port on the adapter connected to the CCEase or ComfoSense control box. Leave it set to *None* if you do not have a control box connected to the Pi.
+
+> **Tip**
+>
+> Preferably choose a port starting with `/dev/serial/by-path/`: it corresponds to the USB port being used and does not change as long as the adapter remains plugged into the same port. However, the port number `/dev/ttyUSB0` may change after a Raspberry Pi reboot or if the adapter is unplugged. This is essential when using two adapters: `/dev/ttyUSB0` and `/dev/ttyUSB1` may be swapped.
+
+**Save** the equipment, then, in the *Service on the Pi* block, click the **Install Service** button. This may take some time; you'll receive regular progress notifications.
 
 The installation will:
 
 - Copy the necessary files to the Pi (via SSH);
 - Install the dependencies;
-- start the remote service
+- Start the service.
 
-If everything goes smoothly, the daemon/service will begin sending information about the CMV, and the *status* will change to *OK*
+If everything goes smoothly, the service begins sending information from the CMV, and its *Status* changes to *OK*.
+
+### Service Update
+
+A plugin update may include a new version of the service installed on the Raspberry Pi. In this case, the plugin will notify you in the message center and on the health page, and the device page will display the available version. Then click **Update Service**.
+
+If the service is already up to date, the same button changes to **Reinstall the service**.
 
 ### Configuration Change
 
-If you change the serial port to be used, you must resend the configuration after saving the device. To do this, click the **Configure Service & Restart** button.
+If you change which serial port to use, you must resend the configuration after saving the device settings. To do this, click the **Apply Configuration & Restart** button. This button can also be used to simply restart the service.
+
+If your device still uses a `/dev/ttyUSB...` port, it is recommended that you replace it:
+
+- Click the refresh button next to *VMC Serial Port* to reload the list;
+- Select the `/dev/serial/by-path/...` port corresponding to the adapter;
+- **Save** the settings, then click **Apply Configuration & Restart**.
 
 # Setting Up the Mechanical Ventilation System
 
-The "Reload Configuration" action reads the configuration from the VMC, which can then be viewed via the *Configuration* tab.
-It is not normally necessary to perform this action; the configuration is updated automatically each time the service starts.
+The *Configuration* tab displays information retrieved from the mechanical ventilation system:
 
-The screen displays a summary of the CMV information, usage meters, and ventilation speed settings.
+- usage counters, with a button to reset the filter counter;
+- the supply and exhaust airflow rates for each fan speed;
+- the various timers (bathroom light switch, range hood, boost, filter warning).
+
+The model and versions of the VMC are displayed in the *Information* section of the *Equipment* tab.
+
+This information is updated automatically each time the service starts. Therefore, it is normally not necessary to use the **Reload Configuration** button on the *Equipment* tab. If you do use it, the new values will appear after a few seconds.
 
 # Commands
 
 All created commands can, of course, be found in the *Orders* tab.
 You'll find a button there to recreate any missing commands on your device. There's no risk involved in taking this action; an existing command will never be replaced or overwritten.
 
-In addition to information displays (current fan speed, measured temperature, etc.) and the command to refresh this information, there are also:
+In addition to information displays (current fan speed, measured temperatures, etc.), which are updated automatically, there are:
 
 - A command for each fan speed (0-off, 1-slow, 2-medium, 3-fast) to set the corresponding fan speed.
 You can use these commands in your scenarios, for example, to lower the fan speed when you're away, on vacation, or at night, or to increase it when humidity rises in the bathroom and/or kitchen (via separate sensors).
@@ -134,15 +176,13 @@ You can use these commands in your scenarios, for example, to lower the fan spee
 
 The *Connected* command corresponds to the status of the remote daemon.
 
+If a CCEase or ComfoSense unit is connected to the pi, the *Unit Temperature* command returns the room temperature transmitted by the unit. If it is consistently too high or too low, you can correct it in the command’s advanced settings using a calculation formula (for example, `#value# - 4`).
+
 # Efficiency
 
 The plugin calculates the efficiency of the mechanical ventilation system using the fresh air efficiency formula: ηt = (Supply Air Temperature – Fresh Air Temperature) / (Exhaust Air Temperature – Fresh Air Temperature)
 
 The result provides an indication of how dirty your filters are: dirty filters will reduce the efficiency of the mechanical ventilation system.
-
-# Widget
-
-![Example of the basic widget](../images/widget.png "Exemple du widget de base")
 
 # Change log
 

@@ -151,6 +151,19 @@ Si votre équipement utilise encore un port `/dev/ttyUSB...`, il est recommandé
 - sélectionnez le port `/dev/serial/by-path/...` correspondant à l'adaptateur;
 - **sauvegardez** l'équipement puis cliquez sur **Appliquer la configuration & redémarrer**.
 
+## Suppression de l'équipement
+
+Lorsque vous supprimez l'équipement ou désinstallez le plugin, le service est arrêté et désinstallé du pi, avec son environnement Python. Seuls les paquets système installés via apt (python3, pip...) sont conservés, car d'autres applications peuvent les utiliser.
+
+Si le pi n'est pas joignable à ce moment-là, l'équipement est quand même supprimé. Vous pouvez alors désinstaller le service avec ces commandes, à exécuter sur le pi:
+
+```bash
+sudo systemctl disable --now zehnder2mqtt.service
+sudo rm -f /etc/systemd/system/zehnder2mqtt.service
+sudo systemctl daemon-reload
+sudo rm -rf /opt/zehnder2mqtt
+```
+
 # Configuration de la VMC
 
 L'onglet *Configuration* présente les informations lues depuis la VMC:
@@ -174,7 +187,7 @@ En plus des commandes d'info (vitesse de ventilation actuelle, températures mes
 Vous pouvez utiliser ces commandes dans vos scénarios pour par exemple diminuer la vitesse en cas d'absence, de vacances ou pendant la nuit ou l'augmenter en cas d'augmentation de l'humidité dans la salle de bain et/ou la cuisine (via capteurs séparés).
 - une commande pour définir la température de confort, acceptant une valeur entre 12°C et 28°C. La température de confort détermine l'utilisation ou non du bypass par la VMC (afin de refroidir la maison en cas de surchauffe, cf. manuel de la VMC). Il n'est pas recommandé de changer souvent cette valeur, la VMC se chargera de la gestion une fois la température définie et cette température est probablement déjà définie correctement dans votre installation.
 
-La commande *Connecté* correspond à l'état du démon distant.
+La commande *Connecté* indique si le démon distant fonctionne **et** si la VMC lui répond. Elle passe à 0 si le service ou le pi est arrêté, ou si la VMC ne répond plus depuis une minute environ (câble débranché, mauvais port série...).
 
 Si un boîtier CCEase ou ComfoSense est branché sur le pi, la commande *Température boîtier* donne la température ambiante transmise par le boîtier. Si elle est systématiquement trop haute ou trop basse, vous pouvez la corriger dans la configuration avancée de la commande, avec la formule de calcul (par exemple `#value# - 4`).
 

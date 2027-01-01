@@ -16,6 +16,9 @@ pluginId: vmczehnder
 - Le plugin détecte qu'une nouvelle version du service est disponible et l'indique dans le centre de messages, sur la page santé et sur la page de l'équipement
 - Simplification de la page de l'équipement: un seul bouton pour installer ou mettre à jour le service, un autre pour appliquer la configuration et le redémarrer
 - Il est nécessaire de mettre à jour le service via le bouton **Mettre à jour le service** pour profiter de cette version
+- La commande *Connecté* tient désormais compte de la VMC: elle passe à 0 si la VMC ne répond plus au service, et la page de l'équipement ainsi que la page santé l'indiquent
+- Sans boîtier branché sur le pi, les changements de vitesse et de température de confort sont pris en compte et affichés beaucoup plus rapidement
+- Le service est arrêté et désinstallé du pi lors de la suppression de l'équipement ou de la désinstallation du plugin
 - Correction du service qui pouvait ne plus se reconnecter à MQTT après une longue coupure du broker
 - Après une coupure de MQTT, le service publie les valeurs actuelles et non plus toutes celles de la période de coupure
 - Le port série configuré n'est plus perdu lors de la sauvegarde de l'équipement si l'adaptateur n'est pas détecté

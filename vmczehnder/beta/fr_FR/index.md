@@ -61,6 +61,13 @@ Si vous le port db9 n'est pas présent, il existe aussi des adaptateurs de borni
 
 ![Adaptateur bornier_db9](../images/bornier_db9_adaptor.jpg "Adaptateur bornier_db9")
 
+## Raccordement d'un boîtier CCEase ou ComfoSense (facultatif)
+
+La VMC n'a souvent qu'un seul port RS232: si le pi l'utilise, le boîtier mural ne peut plus y être raccordé. Vous pouvez dans ce cas brancher le boîtier sur le pi avec un deuxième adaptateur USB-RS232: le démon relaie alors les échanges entre le boîtier et la VMC, et les deux peuvent être utilisés en même temps que Jeedom.
+
+- Seuls les fils de communication et la masse du boîtier vont sur l'adaptateur. L'alimentation 12V du boîtier reste raccordée à la VMC, **jamais à l'adaptateur USB**.
+- Le boîtier ne fonctionne que si le démon tourne: il affiche une erreur de connexion si le service ou le pi est arrêté. Après un redémarrage du service, il peut lui falloir une vingtaine de secondes pour se reconnecter.
+
 # Installation du plugin
 
 > **Tip**
@@ -100,6 +107,12 @@ En principe, après la sauvegarde de l'équipement, la liste déroulante *Port s
 
 Sélectionnez le port correcte et **sauvegardez** l'équipement.
 
+Si un boîtier CCEase ou ComfoSense est aussi branché sur le pi, sélectionnez son port dans *Port série boîtier*, sinon laissez *Aucun*.
+
+> **Tip**
+>
+> Avec deux adaptateurs, choisissez de préférence les ports commençant par `/dev/serial/by-path/`: ils correspondent à la prise USB utilisée, alors que `/dev/ttyUSB0` et `/dev/ttyUSB1` peuvent être inversés après un redémarrage du pi.
+
 Vous pouvez à présent cliquer sur le bouton **Installer, configurer & redémarrer le service**. Cela va prendre un peu de temps donc patientez, vous allez recevoir régulièrement des notifications sur l'avancement.
 
 L'installation va:
@@ -112,7 +125,7 @@ Si tout se passe correctement, le démon/service va commencer à envoyer les inf
 
 ### Changement de configuration
 
-Si vous changez le port série à utiliser, vous devez, après avoir sauvegardé l'équipement, renvoyer la configuration. Pour ce faire, vous pouvez cliquer sur le bouton **Configurer le service & redémarrer**
+Si vous changez un des ports série à utiliser, vous devez, après avoir sauvegardé l'équipement, renvoyer la configuration. Pour ce faire, vous pouvez cliquer sur le bouton **Configurer le service & redémarrer**
 
 # Configuration de la VMC
 

@@ -7,8 +7,10 @@ pluginId: vmczehnder
 
 # Changelog
 
-## 2026-12-31
+## 2027-01-01
 
+- Ajout de la possibilité de brancher un boîtier CCEase ou ComfoSense sur le pi avec un deuxième adaptateur, afin de l'utiliser en même temps que Jeedom (voir documentation)
+- Il est nécessaire de réinstaller le service via le bouton **Installer, configurer & redémarrer le service** pour profiter de cette version
 - Corrections mineures
 - La page de configuration du plugin est désormais réservée aux administrateurs
 - Debian 12 requis

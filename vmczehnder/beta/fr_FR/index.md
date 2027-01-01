@@ -112,7 +112,7 @@ Si un boîtier CCEase ou ComfoSense est aussi branché sur le pi, sélectionnez 
 
 > **Tip**
 >
-> Avec deux adaptateurs, choisissez de préférence les ports commençant par `/dev/serial/by-path/`: ils correspondent à la prise USB utilisée, alors que `/dev/ttyUSB0` et `/dev/ttyUSB1` peuvent être inversés après un redémarrage du pi.
+> Choisissez de préférence un port commençant par `/dev/serial/by-path/`: il correspond à la prise USB utilisée et ne change pas tant que l'adaptateur reste branché sur la même prise. Le numéro d'un port `/dev/ttyUSB0` peut par contre changer après un redémarrage du pi ou si l'adaptateur est débranché. C'est indispensable avec deux adaptateurs: `/dev/ttyUSB0` et `/dev/ttyUSB1` peuvent être inversés.
 
 Vous pouvez à présent cliquer sur le bouton **Installer le service**. Cela va prendre un peu de temps donc patientez, vous allez recevoir régulièrement des notifications sur l'avancement.
 
@@ -133,6 +133,12 @@ Si le service est déjà à jour, le même bouton devient **Réinstaller le serv
 ### Changement de configuration
 
 Si vous changez un des ports série à utiliser, vous devez, après avoir sauvegardé l'équipement, renvoyer la configuration. Pour ce faire, vous pouvez cliquer sur le bouton **Appliquer la configuration & redémarrer**. Ce bouton sert aussi à simplement redémarrer le service.
+
+Si votre équipement utilise encore un port `/dev/ttyUSB...`, il est recommandé de le remplacer:
+
+- cliquez sur le bouton d'actualisation à côté de *Port série VMC* pour recharger la liste;
+- sélectionnez le port `/dev/serial/by-path/...` correspondant à l'adaptateur;
+- **sauvegardez** l'équipement puis cliquez sur **Appliquer la configuration & redémarrer**.
 
 # Configuration de la VMC
 

@@ -12,6 +12,7 @@ pluginId: vmczehnder
 - Ajout de la possibilité de brancher un boîtier CCEase ou ComfoSense sur le pi avec un deuxième adaptateur, afin de l'utiliser en même temps que Jeedom (voir documentation)
 - Ajout de la commande *Température boîtier*, si un boîtier est configuré
 - Mise à l'heure automatique de l'horloge du boîtier CCEase
+- Ajout des ports `/dev/serial/by-path/...` dans la liste des ports série: ils restent identiques après un redémarrage du pi, contrairement aux ports `/dev/ttyUSB...`. Il est recommandé de modifier la configuration de vos équipements en conséquence (voir documentation)
 - Le plugin détecte qu'une nouvelle version du service est disponible et l'indique dans le centre de messages, sur la page santé et sur la page de l'équipement
 - Simplification de la page de l'équipement: un seul bouton pour installer ou mettre à jour le service, un autre pour appliquer la configuration et le redémarrer
 - Il est nécessaire de mettre à jour le service via le bouton **Mettre à jour le service** pour profiter de cette version

@@ -23,6 +23,8 @@ pluginId: vmczehnder
 - Tras una interrupción de MQTT, el servicio publica los valores actuales y ya no todos los del periodo de interrupción
 - La configuración del puerto serie ya no se pierde al guardar los datos del equipo si no se detecta el adaptador
 - La página del equipo espera la respuesta del servicio antes de mostrar los nuevos valores tras recargar la configuración o reiniciar el contador de los filtros
+- La actualización del servicio elimina ahora del pi los archivos de las versiones anteriores
+- Registro del servicio más útil: se registran los cambios (velocidad, temperatura de confort, modo verano del bypass, filtros...) independientemente de su origen, así como las paradas, los errores y un resumen cada 6 horas. El nivel *debug* del complemento también se aplica al servicio, tras hacer clic en **Aplicar la configuración y reiniciar**
 - Correcciones menores
 - La página de configuración del complemento ahora está reservada a los administradores
 - Se requiere Debian 12

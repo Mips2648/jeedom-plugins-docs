@@ -12,10 +12,13 @@ pluginId: vmczehnder
 - Se ha añadido la posibilidad de conectar una unidad CCEase o ComfoSense al Pi mediante un segundo adaptador, para poder utilizarla al mismo tiempo que Jeedom (véase la documentación)
 - Se ha añadido el comando *Temperatura de la caja*, si hay una caja configurada
 - Ajuste automático de la hora del reloj de la caja CCEase
-- Se han añadido los puertos `/dev/serial/by-path/...` a la lista de puertos serie: estos permanecen inalterados tras reiniciar la Pi, a diferencia de los puertos `/dev/ttyUSB...`. Se recomienda modificar la configuración de tus dispositivos en consecuencia (consulta la documentación).
+- Los puertos serie se identifican ahora mediante el conector USB utilizado en la Pi, que no cambia tras un reinicio, a diferencia de los puertos `/dev/ttyUSB...`. Los dispositivos existentes se adaptan automáticamente al actualizar el servicio.
 - El complemento detecta que hay una nueva versión del servicio disponible y lo indica en el centro de mensajes, en la página de estado y en la página del equipo
 - Simplificación de la página del equipo: un único botón para instalar o actualizar el servicio, y otro para aplicar la configuración y reiniciarlo
 - Es necesario actualizar el servicio mediante el botón **Actualizar el servicio** para poder disfrutar de esta versión
+- El comando *Conectado* ahora tiene en cuenta el sistema de ventilación mecánica controlada (VMC): pasa a 0 si el VMC deja de responder al servicio, y tanto la página del equipo como la página de estado lo indican.
+- Sin una caja conectada al Pi, los cambios de velocidad y de temperatura de confort se tienen en cuenta y se muestran mucho más rápido
+- El servicio se detiene y se desinstala del Pi al eliminar el dispositivo o al desinstalar el complemento.
 - Se ha corregido un error del servicio que podía impedir que se volviera a conectar a MQTT tras una interrupción prolongada del broker.
 - Tras una interrupción de MQTT, el servicio publica los valores actuales y ya no todos los del periodo de interrupción
 - La configuración del puerto serie ya no se pierde al guardar los datos del equipo si no se detecta el adaptador

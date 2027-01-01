@@ -110,11 +110,11 @@ Next, **back up** your equipment before moving on to the next step.
 
 ### Initial installation
 
-After saving the configuration, the *VMC Serial Port* drop-down list in the *Pi Serial Ports* block should contain the USB ports detected on the Pi. If this is not the case:
+After saving the configuration, the drop-down lists in the *Pi Serial Ports* section should contain the USB adapters detected on the Pi, for example, *USB 1.3 Port - ttyUSB0 (FT232R USB UART)*. If this is not the case:
 
 - Check your login information: IP address, username, password;
 - Make sure the USB adapter is properly connected to the Pi;
-- Click the refresh button next to the list.
+- Click the **Refresh Port List** button.
 
 Next, select the ports:
 
@@ -123,7 +123,7 @@ Next, select the ports:
 
 > **Tip**
 >
-> Preferably choose a port starting with `/dev/serial/by-path/`: it corresponds to the USB port being used and does not change as long as the adapter remains plugged into the same port. However, the port number `/dev/ttyUSB0` may change after a Raspberry Pi reboot or if the adapter is unplugged. This is essential when using two adapters: `/dev/ttyUSB0` and `/dev/ttyUSB1` may be swapped.
+> The registered port corresponds to the Pi's USB port: always keep each adapter plugged into the same port. If you have two adapters and aren't sure which one to choose, unplug the one from the case and then click **Refresh Port List**: the one that remains in the list is the one for the VMC.
 
 **Save** the equipment, then, in the *Service on the Pi* block, click the **Install Service** button. This may take some time; you'll receive regular progress notifications.
 
@@ -141,15 +141,24 @@ A plugin update may include a new version of the service installed on the Raspbe
 
 If the service is already up to date, the same button changes to **Reinstall the service**.
 
+The `/dev/ttyUSB...` ports configured with a previous version of the plugin are automatically replaced by the corresponding USB port during this update.
+
 ### Configuration Change
 
 If you change which serial port to use, you must resend the configuration after saving the device settings. To do this, click the **Apply Configuration & Restart** button. This button can also be used to simply restart the service.
 
-If your device still uses a `/dev/ttyUSB...` port, it is recommended that you replace it:
+## Removing Equipment
 
-- Click the refresh button next to *VMC Serial Port* to reload the list;
-- Select the `/dev/serial/by-path/...` port corresponding to the adapter;
-- **Save** the settings, then click **Apply Configuration & Restart**.
+When you remove the hardware or uninstall the plugin, the service is stopped and uninstalled from the Raspberry Pi, along with its Python environment. Only system packages installed via apt (python3, pip, etc.) are retained, as other applications may use them.
+
+If the Pi is unreachable at that time, the device will still be removed. You can then uninstall the service using these commands, which should be run on the Pi:
+
+```bash
+sudo systemctl disable --now zehnder2mqtt.service
+sudo rm -f /etc/systemd/system/zehnder2mqtt.service
+sudo systemctl daemon-reload
+sudo rm -rf /opt/zehnder2mqtt
+```
 
 # Setting Up the Mechanical Ventilation System
 
@@ -174,7 +183,7 @@ In addition to information displays (current fan speed, measured temperatures, e
 You can use these commands in your scenarios, for example, to lower the fan speed when you're away, on vacation, or at night, or to increase it when humidity rises in the bathroom and/or kitchen (via separate sensors).
 - A command to set the comfort temperature, accepting a value between 12°C and 28°C. The comfort temperature determines whether or not the CMV system will use the bypass (to cool the house in case of overheating; see the CMV manual). It is not recommended to change this value frequently; the CMV system will handle the management once the temperature is set, and this temperature is likely already set correctly in your system.
 
-The *Connected* command corresponds to the status of the remote daemon.
+The *Connected* command indicates whether the remote daemon is running **and** whether the CMV is responding to it. It changes to 0 if the service or the Pi is stopped, or if the CMV has not responded for about a minute (cable disconnected, wrong serial port, etc.).
 
 If a CCEase or ComfoSense unit is connected to the pi, the *Unit Temperature* command returns the room temperature transmitted by the unit. If it is consistently too high or too low, you can correct it in the command’s advanced settings using a calculation formula (for example, `#value# - 4`).
 

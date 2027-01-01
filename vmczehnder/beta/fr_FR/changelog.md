@@ -16,6 +16,10 @@ pluginId: vmczehnder
 - Le plugin détecte qu'une nouvelle version du service est disponible et l'indique dans le centre de messages, sur la page santé et sur la page de l'équipement
 - Simplification de la page de l'équipement: un seul bouton pour installer ou mettre à jour le service, un autre pour appliquer la configuration et le redémarrer
 - Il est nécessaire de mettre à jour le service via le bouton **Mettre à jour le service** pour profiter de cette version
+- Correction du service qui pouvait ne plus se reconnecter à MQTT après une longue coupure du broker
+- Après une coupure de MQTT, le service publie les valeurs actuelles et non plus toutes celles de la période de coupure
+- Le port série configuré n'est plus perdu lors de la sauvegarde de l'équipement si l'adaptateur n'est pas détecté
+- La page de l'équipement attend la réponse du service avant d'afficher les nouvelles valeurs après avoir rechargé la configuration ou réinitialisé le compteur des filtres
 - Corrections mineures
 - La page de configuration du plugin est désormais réservée aux administrateurs
 - Debian 12 requis

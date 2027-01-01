@@ -7,13 +7,24 @@ pluginId: vmczehnder
 
 # Registro de cambios
 
-## 2026-12-31
+## 2027-01-01
 
+- Se ha añadido la posibilidad de conectar una unidad CCEase o ComfoSense al Pi mediante un segundo adaptador, para poder utilizarla al mismo tiempo que Jeedom (véase la documentación)
+- Se ha añadido el comando *Temperatura de la caja*, si hay una caja configurada
+- Ajuste automático de la hora del reloj de la caja CCEase
+- Se han añadido los puertos `/dev/serial/by-path/...` a la lista de puertos serie: estos permanecen inalterados tras reiniciar la Pi, a diferencia de los puertos `/dev/ttyUSB...`. Se recomienda modificar la configuración de tus dispositivos en consecuencia (consulta la documentación).
+- El complemento detecta que hay una nueva versión del servicio disponible y lo indica en el centro de mensajes, en la página de estado y en la página del equipo
+- Simplificación de la página del equipo: un único botón para instalar o actualizar el servicio, y otro para aplicar la configuración y reiniciarlo
+- Es necesario actualizar el servicio mediante el botón **Actualizar el servicio** para poder disfrutar de esta versión
+- Se ha corregido un error del servicio que podía impedir que se volviera a conectar a MQTT tras una interrupción prolongada del broker.
+- Tras una interrupción de MQTT, el servicio publica los valores actuales y ya no todos los del periodo de interrupción
+- La configuración del puerto serie ya no se pierde al guardar los datos del equipo si no se detecta el adaptador
+- La página del equipo espera la respuesta del servicio antes de mostrar los nuevos valores tras recargar la configuración o reiniciar el contador de los filtros
 - Correcciones menores
+- La página de configuración del complemento ahora está reservada a los administradores
 - Se requiere Debian 12
 - Compatible con Debian 13
 - Actualización de dependencias
-- La página de configuración del complemento ahora está reservada a los administradores
 
 ## 2026-06-12
 
@@ -46,14 +57,6 @@ pluginId: vmczehnder
 - Compatibilidad del servicio remoto con Debian 12
 - Actualización de dependencias
 
-## 2024-04-10
-
-- Actualización de dependencias
-
-## 2024-02-27
-
-- Actualización de dependencias
-
 ## 2023-10-03
 
 - Se ha corregido un posible problema que se producía al instalar las dependencias
@@ -84,47 +87,39 @@ pluginId: vmczehnder
 
 ## 2020-06-18
 
-- corrección de un error en la instalación del demonio
-
-## 2020-06-15
-
+- Se ha corregido un error en la instalación del demonio
 - Rediseño de las páginas de configuración con vistas a futuras actualizaciones, para permitir la modificación de las configuraciones del sistema de ventilación mecánica controlada (VMC).
-
-## 2020-05-12
-
-- Traslado de la documentación
 
 ## 2020-01-29
 
-- Se ha añadido compatibilidad con la aplicación móvil Jeedom: ahora es posible controlar la velocidad del ventilador a través de la aplicación
 - Mejora de la conexión con el demonio remoto
-- corregir el mensaje de error en caso de error de conexión
+- Corrección del mensaje de error en caso de error de conexión
 
 ## 2019-08-03
 
-- Actualizaciones para preparar la compatibilidad con Jeedom V4 y PHP 7.3
-- Utiliza el daemon del plugin en lugar del genérico para evitar efectos secundarios en otros plugins o con ellos
+- Actualizaciones en preparación para la compatibilidad con Jeedom v4 y PHP 7.3
+- Uso de un demonio específico del complemento en lugar del demonio genérico para evitar efectos no deseados con otros complementos
 
 ## 2019-03-19
 
-- añadir un retraso configurado (visible en la pestaña «Configuración» de tu VMC)
-- añadir contadores de consumo (disponibles como comandos de información y visibles en la pestaña de configuración de tu VMC)
-- Añade una acción para restablecer el contador de filtros (en la pestaña «Configuración» de tu VMC)
-- Añadir el comando filterError (binario) para indicar que hay que limpiar o sustituir los filtros
-- adaptar el diseño de la pantalla del dispositivo para que coincida con el 3.3
+- Se añade el tiempo de retardo configurado (visible en la pestaña de configuración de tu VMC)
+- Incorporación de contadores de consumo (disponibles como comandos de información y visibles en la pestaña de configuración de tu sistema de ventilación mecánica controlada)
+- Se ha añadido una acción para reiniciar el contador de los filtros (en la pestaña de configuración de tu sistema de ventilación mecánica controlada)
+- Se ha añadido el comando filterError (binario) para indicar que hay que limpiar o sustituir los filtros
+- Adaptación del diseño de la pantalla del equipo para que se ajuste a Jeedom v3.3
 
 ## 2019-03-15
 
-- Añadir gestión de dependencias locales
-- Cambiar la sincronización con VMC a cada minuto en lugar de cada 5 minutos
-- Mejorar la gestión de los demonios
-- Añadir la obtención de registros remotos del demonio (cada 5 min.)
-- Añadir actualización automática del daemon remoto tras la actualización del complemento
-- Añadir la gestión de Socat en una Pi remota (para conectar el módulo CCEase/ComfoSense)
+- Incorporación de la gestión de dependencias locales
+- Sincronización con el sistema de ventilación mecánica controlada cada minuto en lugar de cada 5 minutos
+- Mejora en la gestión del demonio
+- Se ha añadido la recuperación de los registros del demonio remoto (cada 5 minutos)
+- Se ha añadido la actualización automática del demonio remoto tras la actualización del complemento
+- Incorporación de la gestión de Socat en la Pi remota (para conectar el módulo CCEase/comfoSense)
 
 ## 2019-03-02
 
-- Reducir el uso de la CPU del demonio remoto
+- Reducción del uso de la CPU por parte del demonio remoto
 
 ## 2019-02-25
 

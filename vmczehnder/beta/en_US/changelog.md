@@ -7,13 +7,24 @@ pluginId: vmczehnder
 
 # Change log
 
-## 2026-12-31
+## 2027-01-01
 
+- Added the ability to connect a CCEase or ComfoSense device to the Raspberry Pi using a second adapter, so it can be used alongside Jeedom (see documentation)
+- Added the *Enclosure Temperature* command, if an enclosure is configured
+- Automatic time setting for the CCEase unit's clock
+- Added `/dev/serial/by-path/...` ports to the list of serial ports: these remain unchanged after a Raspberry Pi reboot, unlike the `/dev/ttyUSB...` ports. It is recommended that you update your device configurations accordingly (see documentation)
+- The plugin detects when a new version of the service is available and displays this information in the message center, on the health page, and on the device page
+- Simplified device page: one button to install or update the service, another to apply the configuration and restart it
+- You must update the service using the **Update Service** button to take advantage of this version
+- Fixed an issue where the service might fail to reconnect to MQTT after a prolonged broker outage
+- After an MQTT outage, the service publishes the current values rather than all values from the outage period
+- The configured serial port is no longer lost when saving the device if the adapter is not detected
+- The device page waits for a response from the service before displaying the new values after reloading the configuration or resetting the filter counter
 - Minor corrections
+- The plugin's configuration page is now restricted to administrators
 - Debian 12 required
 - Debian 13 supported
 - Dependency update
-- The plugin's configuration page is now restricted to administrators
 
 ## 2026-06-12
 
@@ -46,14 +57,6 @@ pluginId: vmczehnder
 - Remote Service Compatibility with Debian 12
 - Dependency update
 
-## 2024-04-10
-
-- Dependency update
-
-## 2024-02-27
-
-- Dependency update
-
 ## 2023-10-03
 
 - Fixed a potential issue during the installation of dependencies
@@ -84,47 +87,39 @@ pluginId: vmczehnder
 
 ## 2020-06-18
 
-- Bug fix for daemon installation
-
-## 2020-06-15
-
+- Fixed a bug related to the daemon installation
 - Redesign of the configuration pages in preparation for future updates to allow users to modify the VMC settings
-
-## 2020-05-12
-
-- Relocation of documentation
 
 ## 2020-01-29
 
-- Added compatibility with the Jeedom mobile app: you can now control fan speed through the app
 - Improved connection with the remote daemon
-- Fix error message for connection errors
+- Fixed the error message that appears when a connection error occurs
 
 ## 2019-08-03
 
-- Updates to prepare for support of Jeedom V4 and PHP 7.3
-- Use the plugin daemon instead of the generic one to avoid side effects on or with other plugins
+- Updates in preparation for support of Jeedom v4 and PHP 7.3
+- Use a plugin-specific daemon instead of the generic daemon to avoid side effects with other plugins
 
 ## 2019-03-19
 
-- Add a configured delay (visible in the "Config" tab of your VMC)
-- Add usage counters (available as info commands and visible in the "Config" tab of your VMC)
-- Add an action to reset the filter counter (in the "Config" tab of your VMC)
-- Add a `filterError` command (binary) to indicate that filters need to be cleaned or replaced
-- Adapt the device screen layout to match 3.3
+- Add the configured delay (visible in the configuration tab of your VMC)
+- Addition of usage counters (available as info commands and visible in the configuration tab of your CMV)
+- Added an action to reset the filter counter (in the configuration tab of your CMV)
+- Added the filterError command (binary) indicating that the filters need to be cleaned or replaced
+- Adapting the device screen layout to match Jeedom v3.3
 
 ## 2019-03-15
 
-- Add local dependency management
-- Change the sync interval with VMC to every minute instead of every 5 minutes
-- Improve daemon management
-- Add: Retrieve remote logs of the daemon (every 5 minutes)
-- Add automatic update of the remote daemon after a plugin update
-- Add Socat management on a remote Raspberry Pi (to connect the CCEase/ComfoSense module)
+- Added support for local dependencies
+- Synchronization with the mechanical ventilation system every minute instead of every 5 minutes
+- Improvements to daemon management
+- Added retrieval of logs from the remote daemon (every 5 minutes)
+- Added automatic updates for the remote daemon after updating the plugin
+- Added SOCAT support on the remote Raspberry Pi (to connect the CCEase/comfoSense module)
 
 ## 2019-03-02
 
-- Reduce CPU usage of the remote daemon
+- Reducing CPU usage by the remote daemon
 
 ## 2019-02-25
 

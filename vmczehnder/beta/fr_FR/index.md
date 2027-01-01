@@ -67,6 +67,7 @@ La VMC n'a souvent qu'un seul port RS232: si le pi l'utilise, le boîtier mural 
 
 - Seuls les fils de communication et la masse du boîtier vont sur l'adaptateur. L'alimentation 12V du boîtier reste raccordée à la VMC, **jamais à l'adaptateur USB**.
 - Le boîtier ne fonctionne que si le démon tourne: il affiche une erreur de connexion si le service ou le pi est arrêté. Après un redémarrage du service, il peut lui falloir une vingtaine de secondes pour se reconnecter.
+- L'horloge d'un CCEase est mise à l'heure automatiquement par le démon, y compris lors du passage à l'heure d'été ou d'hiver.
 
 # Installation du plugin
 
@@ -113,7 +114,7 @@ Si un boîtier CCEase ou ComfoSense est aussi branché sur le pi, sélectionnez 
 >
 > Avec deux adaptateurs, choisissez de préférence les ports commençant par `/dev/serial/by-path/`: ils correspondent à la prise USB utilisée, alors que `/dev/ttyUSB0` et `/dev/ttyUSB1` peuvent être inversés après un redémarrage du pi.
 
-Vous pouvez à présent cliquer sur le bouton **Installer, configurer & redémarrer le service**. Cela va prendre un peu de temps donc patientez, vous allez recevoir régulièrement des notifications sur l'avancement.
+Vous pouvez à présent cliquer sur le bouton **Installer le service**. Cela va prendre un peu de temps donc patientez, vous allez recevoir régulièrement des notifications sur l'avancement.
 
 L'installation va:
 
@@ -123,9 +124,15 @@ L'installation va:
 
 Si tout se passe correctement, le démon/service va commencer à envoyer les informations sur la VMC et le *statut* passera à *OK*
 
+### Mise à jour du service
+
+Une mise à jour du plugin peut contenir une nouvelle version du service installé sur le pi. Dans ce cas, le plugin vous prévient dans le centre de messages et sur la page santé, et la page de l'équipement affiche la version disponible. Cliquez alors sur **Mettre à jour le service**.
+
+Si le service est déjà à jour, le même bouton devient **Réinstaller le service**.
+
 ### Changement de configuration
 
-Si vous changez un des ports série à utiliser, vous devez, après avoir sauvegardé l'équipement, renvoyer la configuration. Pour ce faire, vous pouvez cliquer sur le bouton **Configurer le service & redémarrer**
+Si vous changez un des ports série à utiliser, vous devez, après avoir sauvegardé l'équipement, renvoyer la configuration. Pour ce faire, vous pouvez cliquer sur le bouton **Appliquer la configuration & redémarrer**. Ce bouton sert aussi à simplement redémarrer le service.
 
 # Configuration de la VMC
 
@@ -146,6 +153,8 @@ Vous pouvez utiliser ces commandes dans vos scénarios pour par exemple diminuer
 - une commande pour définir la température de confort, acceptant une valeur entre 12°C et 28°C. La température de confort détermine l'utilisation ou non du bypass par la VMC (afin de refroidir la maison en cas de surchauffe, cf. manuel de la VMC). Il n'est pas recommandé de changer souvent cette valeur, la VMC se chargera de la gestion une fois la température définie et cette température est probablement déjà définie correctement dans votre installation.
 
 La commande *Connecté* correspond à l'état du démon distant.
+
+Si un boîtier CCEase ou ComfoSense est branché sur le pi, la commande *Température boîtier* donne la température ambiante transmise par le boîtier. Si elle est systématiquement trop haute ou trop basse, vous pouvez la corriger dans la configuration avancée de la commande, avec la formule de calcul (par exemple `#value# - 4`).
 
 # Rendement
 

@@ -12,10 +12,13 @@ pluginId: vmczehnder
 - Added the ability to connect a CCEase or ComfoSense device to the Raspberry Pi using a second adapter, so it can be used alongside Jeedom (see documentation)
 - Added the *Enclosure Temperature* command, if an enclosure is configured
 - Automatic time setting for the CCEase unit's clock
-- Added `/dev/serial/by-path/...` ports to the list of serial ports: these remain unchanged after a Raspberry Pi reboot, unlike the `/dev/ttyUSB...` ports. It is recommended that you update your device configurations accordingly (see documentation)
+- Serial ports are now identified by the USB port used on the Pi, which does not change after a reboot, unlike the `/dev/ttyUSB...` ports. Existing devices are automatically updated when the service is updated.
 - The plugin detects when a new version of the service is available and displays this information in the message center, on the health page, and on the device page
 - Simplified device page: one button to install or update the service, another to apply the configuration and restart it
 - You must update the service using the **Update Service** button to take advantage of this version
+- The *Connected* command now takes the CMV into account: it changes to 0 if the CMV is no longer responding to the service, and both the device page and the health page indicate this
+- Without a control box connected to the Pi, changes in speed and comfort temperature are processed and displayed much more quickly
+- The service is stopped and uninstalled from the Pi when the device is removed or the plugin is uninstalled
 - Fixed an issue where the service might fail to reconnect to MQTT after a prolonged broker outage
 - After an MQTT outage, the service publishes the current values rather than all values from the outage period
 - The configured serial port is no longer lost when saving the device if the adapter is not detected

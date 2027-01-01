@@ -110,11 +110,11 @@ A continuación, **haz una copia de seguridad** de tu equipo antes de pasar al s
 
 ### Primera instalación
 
-Tras guardar la configuración, el menú desplegable *Puerto serie VMC* del bloque *Puertos serie del Pi* debería mostrar los puertos USB detectados en el Pi. Si no es así:
+Tras guardar la configuración, los menús desplegables del bloque *Puertos serie del Pi* deberían mostrar los adaptadores USB detectados en el Pi, por ejemplo, *Puerto USB 1.3 - ttyUSB0 (FT232R USB UART)*. Si no es así:
 
 - Comprueba los datos de inicio de sesión: dirección IP, nombre de usuario y contraseña;
 - Comprueba que el adaptador USB esté bien conectado al Pi;
-- Haz clic en el botón de actualización que hay junto a la lista.
+- Haz clic en el botón **Actualizar la lista de puertos**.
 
 A continuación, selecciona los puertos:
 
@@ -123,7 +123,7 @@ A continuación, selecciona los puertos:
 
 > **Consejo**
 >
-> Es preferible elegir un puerto que empiece por `/dev/serial/by-path/`: corresponde al puerto USB utilizado y no cambia mientras el adaptador permanezca conectado al mismo puerto. Sin embargo, el número de un puerto `/dev/ttyUSB0` puede cambiar tras reiniciar la Raspberry Pi o si se desconecta el adaptador. Esto es imprescindible si se utilizan dos adaptadores: `/dev/ttyUSB0` y `/dev/ttyUSB1` pueden intercambiarse.
+> El puerto registrado corresponde al puerto USB del Raspberry Pi: mantén siempre cada adaptador conectado al mismo puerto. Si tienes dos adaptadores y no sabes cuál elegir, desconecta el que está en la caja y, a continuación, haz clic en **Actualizar la lista de puertos**: el que quede en la lista es el de la VMC.
 
 **Guarda** el equipo y, a continuación, en el bloque *Servicio en el Pi*, haz clic en el botón **Instalar el servicio**. Esto puede tardar un rato: recibirás notificaciones periódicas sobre el progreso.
 
@@ -141,15 +141,24 @@ Una actualización del complemento puede incluir una nueva versión del servicio
 
 Si el servicio ya está actualizado, ese mismo botón pasa a ser **Reinstalar el servicio**.
 
+Los puertos `/dev/ttyUSB...` configurados con una versión anterior del complemento se sustituyen automáticamente por el puerto USB correspondiente durante esta actualización.
+
 ### Cambio de configuración
 
 Si cambia uno de los puertos serie que se van a utilizar, deberá, tras guardar la configuración del equipo, volver a aplicar la configuración. Para ello, puede hacer clic en el botón **Aplicar la configuración y reiniciar**. Este botón también sirve para reiniciar simplemente el servicio.
 
-Si tu equipo sigue utilizando un puerto `/dev/ttyUSB...`, se recomienda sustituirlo:
+## Eliminación del equipo
 
-- haz clic en el botón de actualización situado junto a *Puerto serie VMC* para volver a cargar la lista;
-- selecciona el puerto `/dev/serial/by-path/...` correspondiente al adaptador;
-- **Guarda** la configuración y, a continuación, haz clic en **Aplicar la configuración y reiniciar**.
+Al eliminar el equipo o desinstalar el complemento, el servicio se detiene y se desinstala del Raspberry Pi, junto con su entorno Python. Solo se conservan los paquetes del sistema instalados a través de apt (python3, pip...), ya que otras aplicaciones pueden utilizarlos.
+
+Si no se puede acceder a la Pi en ese momento, el equipo se eliminará de todos modos. A continuación, puedes desinstalar el servicio con estos comandos, que debes ejecutar en la Pi:
+
+```bash
+sudo systemctl disable --now zehnder2mqtt.service
+sudo rm -f /etc/systemd/system/zehnder2mqtt.service
+sudo systemctl daemon-reload
+sudo rm -rf /opt/zehnder2mqtt
+```
 
 # Configuración del sistema de ventilación mecánica controlada
 
@@ -174,7 +183,7 @@ Además de los datos informativos (velocidad actual de ventilación, temperatura
 Puedes utilizar estos comandos en tus escenarios para, por ejemplo, reducir la velocidad cuando no haya nadie en casa, durante las vacaciones o por la noche, o aumentarla en caso de que suba la humedad en el baño y/o la cocina (mediante sensores independientes).
 - un comando para definir la temperatura de confort, que admite un valor comprendido entre 12 °C y 28 °C. La temperatura de confort determina si el sistema de ventilación mecánica controlada (VMC) utiliza o no el bypass (para enfriar la vivienda en caso de sobrecalentamiento; véase el manual del VMC). No se recomienda cambiar este valor con frecuencia, ya que el VMC se encargará de su gestión una vez definida la temperatura, y es probable que esta ya esté configurada correctamente en su instalación.
 
-El comando *Conectado* indica el estado del demonio remoto.
+El comando *Conectado* indica si el demonio remoto está funcionando **y** si el sistema de ventilación mecánica controlada (VMC) le responde. Pasa a 0 si el servicio o el Raspberry Pi se detienen, o si el VMC lleva aproximadamente un minuto sin responder (cable desconectado, puerto serie incorrecto...).
 
 Si hay un dispositivo CCEase o ComfoSense conectado al pi, el comando *Temperatura del dispositivo* muestra la temperatura ambiente transmitida por el dispositivo. Si es sistemáticamente demasiado alta o demasiado baja, puedes corregirla en la configuración avanzada del comando, utilizando la fórmula de cálculo (por ejemplo, `#value# - 4`).
 

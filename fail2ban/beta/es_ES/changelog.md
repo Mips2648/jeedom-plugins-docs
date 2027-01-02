@@ -7,10 +7,11 @@ pluginId: fail2ban
 
 # Registro de cambios
 
-## 2026-12-31
+## 2027-01-02
 
 - Incorporación de una descripción automática del cron
 - La página de configuración del complemento ahora está reservada a los administradores
+- Actualización de dependencias
 
 ## 2026-09-24
 

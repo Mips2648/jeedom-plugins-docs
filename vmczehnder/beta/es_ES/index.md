@@ -187,6 +187,20 @@ El comando *Conectado* indica si el demonio remoto está funcionando **y** si el
 
 Si hay un dispositivo CCEase o ComfoSense conectado al pi, el comando *Temperatura del dispositivo* muestra la temperatura ambiente transmitida por el dispositivo. Si es sistemáticamente demasiado alta o demasiado baja, puedes corregirla en la configuración avanzada del comando, utilizando la fórmula de cálculo (por ejemplo, `#value# - 4`).
 
+## Modo automático, modo «boost» y ventiladores activos
+
+Estos comandos solo se crean si hay un mando a distancia conectado al Pi. El VMC no dispone de comandos para estos ajustes: el servicio simula una pulsación de las teclas del mando y, a continuación, comprueba el resultado en la pantalla del VMC.
+
+- *Modo automático* y *Modo manual*: en modo automático, el sistema de ventilación mecánica controlada (VMC) sigue el programa horario definido en la centralita CCEase. Con un ComfoSense, es la centralita la que gestiona este modo: estos dos mandos y su estado no funcionan.
+- *Boost activado* y *Boost desactivado*: ventilación a la velocidad máxima durante un tiempo limitado. Este tiempo se ajusta en el sistema de ventilación mecánica controlada (parámetro P27 de la unidad) y se muestra en la pestaña *Configuración* del equipo.
+- *Insuflación y extracción*, *Solo insuflación* y *Solo extracción*: selección de los ventiladores activos. Esta selección permanece activa hasta el próximo cambio. Con un solo ventilador, ya no hay recuperación de calor.
+
+Un cambio puede tardar unos segundos. No se lleva a cabo si el dispositivo muestra algo distinto a su pantalla principal (menú, temperatura, error...): el registro del servicio lo indica.
+
+> **Atención**
+>
+> El modo «*Solo extracción*» crea una presión negativa en la vivienda. Si hay una estufa o una chimenea que toma el aire de la estancia, los humos y el monóxido de carbono pueden ser aspirados hacia el interior de la vivienda. El sistema de ventilación mecánica controlada (VMC) también pasa brevemente por este modo para pasar al modo «*Solo insuflación*», y puede permanecer en él si el cambio no se produce.
+
 # Rendimiento
 
 El complemento calcula el rendimiento del sistema de ventilación mecánica controlada (VMC) mediante la fórmula del rendimiento del aire fresco: ηt = (T°C del aire insuflado – T°C del aire fresco) / (T°C del aire extraído – T°C del aire fresco)

@@ -7,6 +7,11 @@ pluginId: clicksend
 
 # Change log
 
+## 2027-01-02
+
+- The plugin's configuration page is now restricted to administrators
+- Dependency update
+
 ## 2026-12-15
 
 - Minor corrections

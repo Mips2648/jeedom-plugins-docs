@@ -187,6 +187,20 @@ The *Connected* command indicates whether the remote daemon is running **and** w
 
 If a CCEase or ComfoSense unit is connected to the pi, the *Unit Temperature* command returns the room temperature transmitted by the unit. If it is consistently too high or too low, you can correct it in the command’s advanced settings using a calculation formula (for example, `#value# - 4`).
 
+## Auto mode, boost mode, and active fans
+
+These commands are created only if a remote control is connected to the Pi. The VMC has no commands for these settings: the service simulates pressing the buttons on the remote control, then checks the result based on what the VMC displays.
+
+- *Auto Mode* and *Manual Mode*: In automatic mode, the CMV follows the schedule set on the CCEase control unit. With a ComfoSense, the control unit manages this mode: these two commands and their status do not function.
+- *Boost On* and *Boost Off*: ventilation at the highest speed for a limited time. This duration is set in the CMV (parameter P27 on the control unit) and displayed in the *Configuration* tab of the device.
+- *Supply and exhaust*, *Supply only*, and *Exhaust only*: selection of active fans. This setting remains active until the next change. With a single fan, heat recovery is no longer available.
+
+A change may take a few seconds. It is not carried out if the device is displaying anything other than its main screen (menu, temperature, error, etc.): the service log indicates this.
+
+> **Attention**
+>
+> *Exhaust-only* mode creates negative pressure in the home. If a stove or fireplace draws air from the room, smoke and carbon monoxide can be drawn into the home. The CMV system also briefly switches to this mode when transitioning to *Supply-only* mode, and may remain in this mode if the transition fails.
+
 # Efficiency
 
 The plugin calculates the efficiency of the mechanical ventilation system using the fresh air efficiency formula: ηt = (Supply Air Temperature – Fresh Air Temperature) / (Exhaust Air Temperature – Fresh Air Temperature)

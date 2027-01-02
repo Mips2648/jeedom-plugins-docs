@@ -7,6 +7,10 @@ pluginId: linksys
 
 # Registro de cambios
 
+## 2027-01-02
+
+- Actualización de dependencias
+
 ## 2026-10-17
 
 - Se requiere Debian 12

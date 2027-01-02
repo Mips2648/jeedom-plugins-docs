@@ -11,6 +11,7 @@ pluginId: tgw
 
 - La page de configuration du plugin est désormais réservée aux administrateurs
 - Sécurisation des retours d'état envoyés à Jeedom par les scripts d'installation et de mise à jour des antennes
+- Mise à jour de dépendances
 
 ## 2026-12-11
 

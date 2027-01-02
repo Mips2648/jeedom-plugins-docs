@@ -11,6 +11,7 @@ pluginId: tgw
 
 - The plugin's configuration page is now restricted to administrators
 - Securing status responses sent to Jeedom by the antenna installation and update scripts
+- Dependency update
 
 ## 2026-12-11
 

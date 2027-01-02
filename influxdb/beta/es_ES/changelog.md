@@ -7,6 +7,11 @@ pluginId: influxdb
 
 # Registro de cambios
 
+## 2027-01-02
+
+- La página de configuración del complemento ahora está reservada a los administradores
+- Actualización de dependencias
+
 ## 2026-12-15
 
 - Incorporación de una descripción automática del cron

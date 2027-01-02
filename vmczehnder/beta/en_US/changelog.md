@@ -9,9 +9,10 @@ pluginId: vmczehnder
 
 ## 2027-01-01
 
-- New widget for the dashboard, views, and designs: current speed and speed selection, airflow diagram showing heat exchanger efficiency, fans, connection status, and filter status. Hidden commands do not appear here.
+- New widget for the dashboard, views, and designs: current speed and speed selection, automatic mode, boost, and selection of active fans (with a control box), airflow diagram showing heat exchanger efficiency, fans, connection status, and filter status. Hidden commands do not appear here.
 - Added the ability to connect a CCEase or ComfoSense device to the Raspberry Pi using a second adapter, so it can be used alongside Jeedom (see documentation)
 - Added the *Enclosure Temperature* command, if an enclosure is configured
+- Add commands for automatic or manual mode, boost, and selection of active fans (supply and exhaust, supply only, or exhaust only), along with their status, if a control box is connected to the Pi (see documentation)
 - Automatic time setting for the CCEase unit's clock
 - Serial ports are now identified by the USB port used on the Pi, which does not change after a reboot, unlike the `/dev/ttyUSB...` ports. Existing devices are automatically updated when the service is updated.
 - The plugin detects when a new version of the service is available and displays this information in the message center, on the health page, and on the device page

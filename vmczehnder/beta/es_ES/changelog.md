@@ -9,9 +9,10 @@ pluginId: vmczehnder
 
 ## 2027-01-01
 
-- Nuevo widget para el panel de control, las vistas y los diseños: velocidad actual y selección de velocidad, esquema de los flujos de aire con el rendimiento del intercambiador, ventiladores, estado de la conexión y de los filtros. Los controles ocultos no aparecen aquí.
+- Nuevo widget para el panel de control, las vistas y los diseños: velocidad actual y selección de velocidad, modo automático, impulso y selección de ventiladores activos (con una caja), esquema de los flujos de aire con el rendimiento del intercambiador, ventiladores, estado de la conexión y de los filtros. Los controles ocultos no aparecen aquí.
 - Se ha añadido la posibilidad de conectar una unidad CCEase o ComfoSense al Pi mediante un segundo adaptador, para poder utilizarla al mismo tiempo que Jeedom (véase la documentación)
 - Se ha añadido el comando *Temperatura de la caja*, si hay una caja configurada
+- Se añaden controles para el modo automático o manual, el modo «boost» y la selección de los ventiladores activos (soplado y extracción, solo soplado o solo extracción), junto con su estado, si hay una caja conectada al Pi (véase la documentación)
 - Ajuste automático de la hora del reloj de la caja CCEase
 - Los puertos serie se identifican ahora mediante el conector USB utilizado en la Pi, que no cambia tras un reinicio, a diferencia de los puertos `/dev/ttyUSB...`. Los dispositivos existentes se adaptan automáticamente al actualizar el servicio.
 - El complemento detecta que hay una nueva versión del servicio disponible y lo indica en el centro de mensajes, en la página de estado y en la página del equipo

@@ -11,6 +11,7 @@ pluginId: tgw
 
 - La página de configuración del complemento ahora está reservada a los administradores
 - Protección de los mensajes de estado enviados a Jeedom por los scripts de instalación y actualización de las antenas
+- Actualización de dependencias
 
 ## 2026-12-11
 

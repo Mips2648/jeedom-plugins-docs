@@ -9,6 +9,7 @@ pluginId: vmczehnder
 
 ## 2027-01-01
 
+- Nuevo widget para el panel de control, las vistas y los diseños: velocidad actual y selección de velocidad, esquema de los flujos de aire con el rendimiento del intercambiador, ventiladores, estado de la conexión y de los filtros. Los controles ocultos no aparecen aquí.
 - Se ha añadido la posibilidad de conectar una unidad CCEase o ComfoSense al Pi mediante un segundo adaptador, para poder utilizarla al mismo tiempo que Jeedom (véase la documentación)
 - Se ha añadido el comando *Temperatura de la caja*, si hay una caja configurada
 - Ajuste automático de la hora del reloj de la caja CCEase

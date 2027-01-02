@@ -187,6 +187,20 @@ La commande *Connecté* indique si le démon distant fonctionne **et** si la VMC
 
 Si un boîtier CCEase ou ComfoSense est branché sur le pi, la commande *Température boîtier* donne la température ambiante transmise par le boîtier. Si elle est systématiquement trop haute ou trop basse, vous pouvez la corriger dans la configuration avancée de la commande, avec la formule de calcul (par exemple `#value# - 4`).
 
+## Mode automatique, boost et ventilateurs actifs
+
+Ces commandes ne sont créées que si un boîtier est branché sur le pi. La VMC n'a pas de commande pour ces réglages: le service simule un appui sur les touches du boîtier, puis vérifie le résultat sur ce que la VMC affiche.
+
+- *Mode auto* et *Mode manuel*: en mode automatique, la VMC suit le programme horaire défini sur le boîtier CCEase. Avec un ComfoSense, c'est le boîtier qui gère ce mode: ces deux commandes et leur état ne fonctionnent pas.
+- *Boost marche* et *Boost arrêt*: ventilation à la vitesse la plus haute pendant une durée limitée. Cette durée est réglée dans la VMC (paramètre P27 du boîtier) et affichée dans l'onglet *Configuration* de l'équipement.
+- *Insufflation et extraction*, *Insufflation seule* et *Extraction seule*: choix des ventilateurs actifs. Ce choix reste actif jusqu'au prochain changement. Avec un seul ventilateur, il n'y a plus de récupération de chaleur.
+
+Un changement peut prendre quelques secondes. Il n'est pas effectué si le boîtier affiche autre chose que son écran principal (menu, température, erreur...): le log du service l'indique.
+
+> **Attention**
+>
+> *Extraction seule* met l'habitation en dépression. Avec un poêle ou une cheminée qui prend son air dans la pièce, les fumées et le monoxyde de carbone peuvent être aspirés dans l'habitation. La VMC passe aussi brièvement par ce mode pour aller vers *Insufflation seule*, et peut y rester si le changement échoue.
+
 # Rendement
 
 Le plugin calcule le rendement de la VMC via la formule du rendement sur air neuf: ηt = (T°C Air insufflé – T°C Air Neuf) / (T°C Air Extrait – T°C Air Neuf)

@@ -9,9 +9,10 @@ pluginId: vmczehnder
 
 ## 2027-01-01
 
-- Nouveau widget pour le dashboard, les vues et les designs: vitesse actuelle et choix de la vitesse, schéma des flux d'air avec le rendement de l'échangeur, ventilateurs, état de la connexion et des filtres. Les commandes masquées n'y apparaissent pas.
+- Nouveau widget pour le dashboard, les vues et les designs: vitesse actuelle et choix de la vitesse, mode automatique, boost et choix des ventilateurs actifs (avec un boîtier), schéma des flux d'air avec le rendement de l'échangeur, ventilateurs, état de la connexion et des filtres. Les commandes masquées n'y apparaissent pas.
 - Ajout de la possibilité de brancher un boîtier CCEase ou ComfoSense sur le pi avec un deuxième adaptateur, afin de l'utiliser en même temps que Jeedom (voir documentation)
 - Ajout de la commande *Température boîtier*, si un boîtier est configuré
+- Ajout de commandes pour le mode automatique ou manuel, le boost et le choix des ventilateurs actifs (insufflation et extraction, insufflation seule ou extraction seule), avec leur état, si un boîtier est branché sur le pi (voir documentation)
 - Mise à l'heure automatique de l'horloge du boîtier CCEase
 - Les ports série sont désormais identifiés par la prise USB utilisée sur le pi, qui ne change pas après un redémarrage, contrairement aux ports `/dev/ttyUSB...`. Les équipements existants sont adaptés automatiquement lors de la mise à jour du service
 - Le plugin détecte qu'une nouvelle version du service est disponible et l'indique dans le centre de messages, sur la page santé et sur la page de l'équipement

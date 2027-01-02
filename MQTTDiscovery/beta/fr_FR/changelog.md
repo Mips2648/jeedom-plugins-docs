@@ -7,11 +7,12 @@ pluginId: MQTTDiscovery
 
 # Changelog
 
-## 2026-12-28
+## 2026-01-02
 
 - Mise à jour du core du démon en v3 (jeedomdaemon v3)
   - La communication entre Jeedom et le démon utilise désormais un socket Unix au lieu d'un socket TCP; l'option "Port socket interne" a donc été supprimée de la configuration du plugin
   - Sécurité: la clé API ainsi que l'utilisateur et le mot de passe MQTT ne sont plus visibles dans la ligne de commande du démon
+- La page de configuration du plugin est désormais réservée aux administrateurs
 
 ## 2026-11-30
 

@@ -7,6 +7,11 @@ pluginId: influxdb
 
 # Changelog
 
+## 2027-01-02
+
+- La page de configuration du plugin est désormais réservée aux administrateurs
+- Mise à jour de dépendances
+
 ## 2026-12-15
 
 - Ajout d'une description automatique du cron

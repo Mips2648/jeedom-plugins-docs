@@ -7,9 +7,10 @@ pluginId: vaillantmultimatic
 
 # Changelog
 
-## 2026-12-29
+## 2027-01-02
 
 - Le démon communique désormais par socket Unix (plus de port à configurer) et ne reçoit plus aucun secret en ligne de commande
+- La page de configuration du plugin est désormais réservée aux administrateurs
 
 ## 2026-12-11
 

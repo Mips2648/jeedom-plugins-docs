@@ -9,6 +9,7 @@ pluginId: vmczehnder
 
 ## 2027-01-01
 
+- New widget for the dashboard, views, and designs: current speed and speed selection, airflow diagram showing heat exchanger efficiency, fans, connection status, and filter status. Hidden commands do not appear here.
 - Added the ability to connect a CCEase or ComfoSense device to the Raspberry Pi using a second adapter, so it can be used alongside Jeedom (see documentation)
 - Added the *Enclosure Temperature* command, if an enclosure is configured
 - Automatic time setting for the CCEase unit's clock

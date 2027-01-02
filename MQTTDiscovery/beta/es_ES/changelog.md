@@ -7,11 +7,12 @@ pluginId: MQTTDiscovery
 
 # Registro de cambios
 
-## 2026-12-28
+## 2027-01-02
 
 - Actualización del núcleo del demonio a la versión 3 (jeedomdaemon v3)
   - La comunicación entre Jeedom y el demonio utiliza ahora un socket Unix en lugar de un socket TCP; por lo tanto, se ha eliminado la opción «Puerto de socket interno» de la configuración del complemento
   - Seguridad: la clave API, así como el nombre de usuario y la contraseña de MQTT, ya no son visibles en la línea de comandos del demonio
+- La página de configuración del complemento ahora está reservada a los administradores
 
 ## 2026-11-30
 

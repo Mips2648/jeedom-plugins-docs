@@ -7,9 +7,10 @@ pluginId: vaillantmultimatic
 
 # Registro de cambios
 
-## 2026-12-29
+## 2027-01-02
 
 - El demonio ahora se comunica a través de un socket Unix (ya no hay que configurar ningún puerto) y ya no recibe ningún dato confidencial en la línea de comandos
+- La página de configuración del complemento ahora está reservada a los administradores
 
 ## 2026-12-11
 

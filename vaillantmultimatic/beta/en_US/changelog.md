@@ -7,9 +7,10 @@ pluginId: vaillantmultimatic
 
 # Change log
 
-## 2026-12-29
+## 2027-01-02
 
 - The daemon now communicates via a Unix socket (no more ports to configure) and no longer accepts any secrets via the command line
+- The plugin's configuration page is now restricted to administrators
 
 ## 2026-12-11
 
